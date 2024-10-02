@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React from 'react'
 import { Health } from '../assets/Icons';
 import './styles/Observed.css'
 
