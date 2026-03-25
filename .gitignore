@@ -32,3 +32,7 @@ dist-electron
 .env.development
 TODO.TXT
 /uploads
+
+# Large media files (>100MB GitHub limit)
+*.mp4
+*.mp3
