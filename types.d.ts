@@ -3,6 +3,8 @@ interface Window {
     startServer: (callback: (message: string) => void) => void;
     sendFrameAction: (payload: FrameWindowAction) => void;
     startOverlay: () => void;
+    closeOverlay: () => void;
+    toggleOverlay: () => void;
     openExternalLink: (url: string) => void;
     openHudsDirectory: () => void;
   };
@@ -23,6 +25,8 @@ interface Window {
 type EventPayloadMapping = {
   startServer: string;
   startOverlay;
+  closeOverlay;
+  toggleOverlay;
   sendFrameAction: FrameWindowAction;
   openExternalLink: string;
   getPlayers: Promise<Player[]>;

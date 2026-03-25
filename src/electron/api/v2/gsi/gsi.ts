@@ -3,6 +3,7 @@ import { CSGOGSI, CSGORaw, CSGO, Score, RoundOutcome } from "csgogsi";
 import { io } from "../sockets/sockets.js";
 import { selectAllSteamids } from "../coaches/coaches.data.js";
 import { selectCurrent, update } from "../matches/matches.data.js";
+import { processGSIForReplay, registerKill } from "../obs/replay-tracker.js";
 
 export const GSI = new CSGOGSI();
 // let last: CSGO;
@@ -10,10 +11,50 @@ export const GSI = new CSGOGSI();
 GSI.regulationMR = 12;
 GSI.overtimeMR = 3;
 
+let lastGsiTimestamp = 0;
+
+export const getLastGsiTimestamp = () => lastGsiTimestamp;
+
+// Track previous player stats to detect kills
+let prevPlayerKills: Map<string, number> = new Map();
+
 export const readGameData = async (req: Request, res: Response) => {
   const data: CSGORaw = req.body;
+  lastGsiTimestamp = Date.now();
   const coaches = await selectAllSteamids();
   fixGSIData(data, coaches);
+
+  // Detect kills by comparing round_kills
+  if (data.allplayers) {
+    Object.entries(data.allplayers).forEach(([steamId, player]: [string, any]) => {
+      if (!player || !player.state) return;
+      const prevKills = prevPlayerKills.get(steamId) || 0;
+      const currentKills = player.state.round_kills || 0;
+
+      if (currentKills > prevKills && prevKills >= 0) {
+        // New kill detected
+        registerKill(
+          player.name || "Unknown",
+          steamId,
+          player.team || "CT",
+          "", // victim not available directly from GSI allplayers
+          (player.state.round_killhs || 0) > (prevPlayerKills.get(steamId + "_hs") || 0),
+          "" // weapon not directly available
+        );
+        prevPlayerKills.set(steamId + "_hs", player.state.round_killhs || 0);
+      }
+      prevPlayerKills.set(steamId, currentKills);
+    });
+  }
+
+  // Reset kill tracking on new round (freezetime)
+  if (data.round && data.round.phase === "freezetime") {
+    prevPlayerKills.clear();
+  }
+
+  // Process GSI data for replay highlight detection
+  processGSIForReplay(data);
+
   GSI.digest(data);
   io.emit("update", data);
   res.sendStatus(200);

@@ -4,12 +4,6 @@
   "files": ["dist-electron", "dist-react"],
   "extraResources": ["dist-electron/preload.cjs", "src/assets/**"],
   "icon": "./desktopIcon.png",
-  "publish": {
-    "provider": "github",
-    "owner": "JohnTimmermann",
-    "repo": "OpenHud",
-    "releaseType": "release"
-  },
   "mac": {
     "target": "dmg"
   },
@@ -18,7 +12,8 @@
     "category": "Utility"
   },
   "win": {
-    "target": ["portable"],
-    "publish": ["github"]
+    "target": ["dir"],
+    "signAndEditExecutable": false,
+    "signDlls": false
   }
 }

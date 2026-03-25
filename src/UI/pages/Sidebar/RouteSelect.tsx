@@ -6,8 +6,9 @@ import {
   MdDashboard,
   MdAddCircle,
   MdPlayArrow,
-  MdSports,
-  MdRefresh
+  MdRefresh,
+  MdImage,
+  MdTune
 } from "react-icons/md";
 import { useDrawer } from "../../hooks";
 import { socket } from "../../api/socket";
@@ -21,10 +22,11 @@ interface RouteProps {
 
 const routes: RouteProps[] = [
   /* Matches redirect to home (/) */
-  { Icon: MdAddCircle, title: "Matches", to: "" },
-  { Icon: MdOutlinePerson, title: "Players", to: "players" },
-  { Icon: MdGroups, title: "Teams", to: "teams" },
-  { Icon: MdSports, title: "Coaches", to: "coaches" },
+  { Icon: MdAddCircle, title: "Partidas", to: "" },
+  { Icon: MdOutlinePerson, title: "Jogadores", to: "players" },
+  { Icon: MdGroups, title: "Times", to: "teams" },
+  { Icon: MdImage, title: "Sponsor", to: "sponsor" },
+  { Icon: MdTune, title: "Controle HUD", to: "control" },
   { Icon: MdDashboard, title: "Dashboard", to: "dashboard" },
 ];
 
@@ -43,20 +45,20 @@ export const RouteSelect = () => {
         ))}
         <div className="flex size-full w-full border-t border-border pt-4 text-text">
           <button
-            className="relative flex h-7 w-full items-center gap-1 rounded-lg bg-primary py-5 hover:bg-primary-dark"
+            className="relative flex h-7 w-full items-center gap-1 rounded bg-primary py-5 font-heading text-xs font-semibold uppercase tracking-wider shadow-glow-purple transition-colors hover:bg-primary-dark"
             onClick={() => window.electron.startOverlay()}
           >
             <MdPlayArrow className="absolute left-3.5 size-7" />
-            {isOpen && <p className="pl-14 font-semibold">Overlay</p>}
+            {isOpen && <p className="pl-14">Overlay</p>}
           </button>
         </div>
         <div className="flex size-full w-full text-text">
           <button
-            className="relative flex h-7 w-full items-center gap-1 rounded-lg bg-primary py-5 hover:bg-primary-dark"
+            className="relative flex h-7 w-full items-center gap-1 rounded border border-primary bg-transparent py-5 font-heading text-xs font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-button-text"
             onClick={refreshHud}
           >
             <MdRefresh className="absolute left-3.5 size-7" />
-            {isOpen && <p className="pl-14 font-semibold">Refresh hud</p>}
+            {isOpen && <p className="pl-14">Atualizar</p>}
           </button>
         </div>
       </div>
@@ -71,7 +73,7 @@ const NavRoutes = ({ Icon, title, target, to }: RouteProps) => {
       to={to}
       target={target}
       className={({ isActive }) =>
-        `flex w-full items-center gap-4 rounded-lg py-2 pl-3.5 ${isActive ? "bg-background-light text-text shadow" : "text-text-secondary shadow-none hover:bg-background-light"}`
+        `flex w-full items-center gap-4 rounded py-2 pl-3.5 transition-colors ${isActive ? "border-l-2 border-primary bg-background-light text-text shadow-glow-purple" : "border-l-2 border-transparent text-text-secondary shadow-none hover:bg-background-light"}`
       }
     >
       {({ isActive }) => (
@@ -81,7 +83,7 @@ const NavRoutes = ({ Icon, title, target, to }: RouteProps) => {
           />
           {isOpen && (
             <p
-              className={`font-semibold ${isActive ? "" : "text-text-disabled"} pl-10`}
+              className={`font-body text-sm font-medium ${isActive ? "" : "text-text-disabled"} pl-10`}
             >
               {title}
             </p>

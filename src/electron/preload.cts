@@ -17,6 +17,8 @@ electron.contextBridge.exposeInMainWorld("electron", {
   },
 
   startOverlay: () => ipcSend("startOverlay", null),
+  closeOverlay: () => ipcSend("closeOverlay", null),
+  toggleOverlay: () => ipcSend("toggleOverlay", null),
   openExternalLink: (url) => ipcSend("openExternalLink", url),
   openHudsDirectory: () => ipcSend("openHudsDirectory", undefined),
 } satisfies Window["electron"]);

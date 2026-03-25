@@ -11,6 +11,17 @@ export const closeAllWindows = () => {
   });
 };
 
+export const isOverlayOpen = () => hudWindows.length > 0;
+
+export function toggleOverlay() {
+  if (hudWindows.length > 0) {
+    closeAllWindows();
+  } else {
+    const hudWindow = createHudWindow();
+    hudWindow.show();
+  }
+}
+
 export function createHudWindow() {
   let hudWindow: BrowserWindow | null = new BrowserWindow({
     fullscreen: true,
@@ -27,7 +38,7 @@ export function createHudWindow() {
 
   createMenu(hudWindow);
 
-  // Note: The HUD window is always loaded from localhost to avoid CORS issues with local files.
+  // Load default HUD
   hudWindow.loadURL("http://" + apiUrl + "/api/hud");
   hudWindow.setIgnoreMouseEvents(true);
 

@@ -31,7 +31,7 @@ export const Topbar = ({ header, buttonText, openForm }: TopBarProps) => {
     >
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center gap-4">
-          <h3 className="noDrag capitalize">{header}</h3>
+          <h3 className="noDrag font-heading text-lg font-semibold uppercase tracking-wider">{header}</h3>
           {location.pathname === "/players" && (
             <Searchbar dataSearch={searchPlayers} />
           )}
@@ -42,7 +42,7 @@ export const Topbar = ({ header, buttonText, openForm }: TopBarProps) => {
         <div className="flex items-center justify-center gap-4">
           {openForm && (
             <ButtonContained onClick={() => openForm(true)}>
-              Create {buttonText}
+              Criar {buttonText}
             </ButtonContained>
           )}
         </div>

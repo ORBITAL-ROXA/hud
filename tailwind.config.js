@@ -5,6 +5,11 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        heading: ['"Orbitron"', "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
+        body: ['"Inter"', "sans-serif"],
+      },
       container: {
         center: true,
         padding: {
@@ -42,6 +47,8 @@ export default {
       },
       boxShadow: {
         custom: "1px 3px 5px 0px rgba(0,0,0,0.50)",
+        "glow-purple": "0 0 15px rgba(168, 85, 247, 0.2)",
+        "glow-purple-lg": "0 0 30px rgba(168, 85, 247, 0.3)",
       },
     },
   },

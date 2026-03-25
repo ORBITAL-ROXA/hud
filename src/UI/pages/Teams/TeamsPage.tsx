@@ -7,7 +7,7 @@ export const TeamsPage = () => {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative flex size-full flex-col">
-      <Topbar header="Teams" buttonText="Team" openForm={setOpen} />
+      <Topbar header="Times" buttonText="Time" openForm={setOpen} />
       <TeamsForm open={open} setOpen={setOpen} />
       <TeamsTable setOpenState={setOpen} />
     </div>

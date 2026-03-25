@@ -21,16 +21,16 @@ export const MatchesTable = ({ onEdit }: MatchTableProps) => {
         <thead className="sticky top-0 border-b border-border bg-background-secondary shadow">
           <tr>
             <th className="p-4 text-sm" align="left">
-              Match
+              Partida
             </th>
             <th className="p-4 text-sm" align="center">
-              Type
+              Tipo
             </th>
             <th className="p-4 text-sm" align="center">
-              Score
+              Placar
             </th>
             <th className="p-4 text-sm" align="right">
-              Actions
+              Ações
             </th>
           </tr>
         </thead>

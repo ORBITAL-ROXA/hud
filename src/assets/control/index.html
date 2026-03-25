@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#09090B" />
+  <title>ORBITAL — Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090B;
+      --card: #111113;
+      --card-hover: #18181B;
+      --border: #1E1E22;
+      --border-light: #27272A;
+      --text: #FAFAFA;
+      --text-2: #A1A1AA;
+      --text-3: #71717A;
+      --purple: #A855F7;
+      --purple-soft: rgba(168,85,247,0.12);
+      --purple-glow: rgba(168,85,247,0.25);
+      --red: #EF4444;
+      --red-soft: rgba(239,68,68,0.10);
+      --green: #22C55E;
+      --green-soft: rgba(34,197,94,0.12);
+      --amber: #F59E0B;
+      --blue: #3B82F6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER */
+    .hdr {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; background: rgba(9,9,11,0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .hdr-left { display: flex; align-items: center; gap: 10px; }
+    .hdr-mark {
+      width: 26px; height: 26px; border: 1.5px solid var(--purple);
+      border-radius: 4px; transform: rotate(45deg);
+      display: grid; place-items: center;
+    }
+    .hdr-mark svg { transform: rotate(-45deg); }
+    .hdr-name { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+    .hdr-name b { color: var(--purple); font-weight: 800; }
+    .hdr-badge {
+      display: flex; align-items: center; gap: 5px;
+      padding: 4px 8px; border-radius: 20px; border: 1px solid var(--border);
+      font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-3);
+      text-transform: uppercase;
+    }
+    .hdr-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--red); transition: all 0.3s;
+    }
+    .hdr-dot.on { background: var(--green); box-shadow: 0 0 6px rgba(34,197,94,0.5); }
+
+    /* LAYOUT */
+    .main { padding: 8px 12px 90px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* SECTION LABEL */
+    .label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-3);
+      padding: 12px 4px 6px;
+    }
+
+    /* CARD */
+    .c {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; position: relative;
+    }
+    .c-row { display: flex; align-items: center; gap: 12px; }
+    .c-body { margin-top: 12px; }
+
+    /* ICON BOX */
+    .ico {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .ico svg { width: 18px; height: 18px; }
+    .ico--p { background: var(--purple-soft); color: var(--purple); }
+    .ico--r { background: var(--red-soft); color: var(--red); }
+    .ico--g { background: var(--green-soft); color: var(--green); }
+    .ico--a { background: rgba(245,158,11,0.10); color: var(--amber); }
+    .ico--b { background: rgba(59,130,246,0.10); color: var(--blue); }
+
+    /* TEXT */
+    .t1 { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.2; }
+    .t2 { font-size: 11px; font-weight: 500; color: var(--text-3); margin-top: 2px; }
+    .c-info { flex: 1; }
+
+    /* BUTTONS */
+    .b {
+      border: none; border-radius: 10px; padding: 12px 16px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; touch-action: manipulation;
+      transition: all 0.12s ease; display: flex;
+      align-items: center; justify-content: center; gap: 6px;
+    }
+    .b:active { transform: scale(0.97); }
+    .b-full { width: 100%; }
+    .b-p { background: linear-gradient(135deg, #9333EA, #A855F7); color: white; box-shadow: 0 2px 12px var(--purple-glow); }
+    .b-p:active { background: linear-gradient(135deg, #7E22CE, #9333EA); }
+    .b-d { background: linear-gradient(135deg, #DC2626, #EF4444); color: white; box-shadow: 0 2px 12px rgba(239,68,68,0.2); }
+    .b-g { background: var(--card-hover); color: var(--text-2); border: 1px solid var(--border); }
+    .b-g.on { background: linear-gradient(135deg, #9333EA, #A855F7); color: white; border-color: transparent; box-shadow: 0 2px 12px var(--purple-glow); }
+    .b-sm { padding: 8px 14px; font-size: 12px; border-radius: 8px; }
+
+    /* ACTION BTN (big) */
+    .ab {
+      width: 100%; padding: 16px; border-radius: 12px;
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      letter-spacing: 0.03em; cursor: pointer;
+      touch-action: manipulation; transition: all 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1.5px solid;
+    }
+    .ab:active { transform: scale(0.98); }
+    .ab--p { border-color: var(--purple); color: var(--purple); background: var(--purple-soft); }
+    .ab--p.on { background: linear-gradient(135deg, #9333EA, #A855F7); color: white; border-color: transparent; box-shadow: 0 4px 24px var(--purple-glow); }
+    .ab--r { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    .ab--r.on { background: linear-gradient(135deg, #DC2626, #EF4444); color: white; border-color: transparent; box-shadow: 0 4px 24px rgba(239,68,68,0.25); }
+
+    /* PILLS */
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .pill {
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 12px; font-weight: 600; color: var(--text-3);
+      background: var(--bg); border: 1px solid var(--border);
+      cursor: pointer; touch-action: manipulation; transition: all 0.12s;
+    }
+    .pill:active { transform: scale(0.95); }
+    .pill.on { background: var(--purple); color: white; border-color: var(--purple); }
+
+    /* TOGGLE GRID */
+    .tg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .ti {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; padding: 14px 4px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card);
+      cursor: pointer; touch-action: manipulation; transition: all 0.15s;
+    }
+    .ti:active { transform: scale(0.94); }
+    .ti.on { border-color: rgba(168,85,247,0.35); background: var(--purple-soft); }
+    .ti svg { width: 22px; height: 22px; color: var(--text-3); transition: color 0.15s; }
+    .ti.on svg { color: var(--purple); }
+    .ti-name {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-3); transition: color 0.15s;
+    }
+    .ti.on .ti-name { color: var(--text); }
+    .ti-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--border-light); transition: all 0.15s;
+    }
+    .ti.on .ti-dot { background: var(--green); box-shadow: 0 0 6px rgba(34,197,94,0.5); }
+
+    /* INPUT */
+    input[type="text"], input[type="number"] {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px; color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      transition: border-color 0.15s;
+    }
+    input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-soft); }
+    input::placeholder { color: var(--text-3); }
+
+    /* COUNTDOWN */
+    .cd-row { display: flex; align-items: center; gap: 8px; }
+    .cd-row input { width: 60px; text-align: center; font-weight: 700; font-size: 18px; padding: 8px; }
+    .cd-unit { font-size: 12px; color: var(--text-3); font-weight: 600; }
+
+    /* TRIVIA */
+    .tri-inputs { display: flex; flex-direction: column; gap: 8px; }
+    .tri-btns { display: flex; gap: 6px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="hdr-mark">
+        <svg viewBox="0 0 16 16" fill="none" width="12" height="12">
+          <path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" fill="none" style="color:#A855F7"/>
+          <text x="8" y="11" text-anchor="middle" fill="#A855F7" font-size="7" font-weight="700" font-family="Inter">O</text>
+        </svg>
+      </div>
+      <div class="hdr-name">ORBITAL <b>ROXA</b></div>
+    </div>
+    <div class="hdr-badge">
+      <div class="hdr-dot" id="gsiDot"></div>
+      <span id="gsiLabel">OFFLINE</span>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="label">Broadcast</div>
+
+    <!-- REPLAY -->
+    <div class="c">
+      <div class="c-row">
+        <div class="ico ico--a">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><line x1="1" y1="1" x2="1" y2="23"/></svg>
+        </div>
+        <div class="c-info">
+          <div class="t1">Instant Replay</div>
+          <div class="t2" id="replaySubtitle">Últimos 30s — jogo + webcam</div>
+        </div>
+        <div class="hdr-badge" id="obsBadge" style="gap:4px">
+          <div class="hdr-dot" id="obsDot"></div>
+          <span id="obsLabel" style="font-size:9px">OBS</span>
+        </div>
+      </div>
+      <div class="c-body" style="display:flex;flex-direction:column;gap:6px">
+        <button class="ab ab--p" id="replayBtn" onclick="triggerReplay()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Salvar Replay
+        </button>
+        <div style="display:flex;gap:6px">
+          <button class="b b-g b-sm" id="playT1Btn" style="flex:1;opacity:0.4;pointer-events:none" onclick="playReplay(1)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Rodar — Time 1
+          </button>
+          <button class="b b-g b-sm" id="playT2Btn" style="flex:1;opacity:0.4;pointer-events:none" onclick="playReplay(2)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Rodar — Time 2
+          </button>
+        </div>
+      </div>
+      <div id="replayFeedback" style="margin-top:6px;font-size:11px;color:var(--text-3);text-align:center;display:none"></div>
+    </div>
+
+    <!-- AD -->
+    <div class="c">
+      <div class="c-row">
+        <div class="ico ico--p">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        </div>
+        <div class="c-info">
+          <div class="t1">Propaganda</div>
+          <div class="t2">21s — fullscreen com áudio</div>
+        </div>
+      </div>
+      <div class="c-body">
+        <button class="ab ab--p" id="adBtn" onclick="toggleAd()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Iniciar Propaganda
+        </button>
+      </div>
+    </div>
+
+    <!-- PAUSE -->
+    <div class="c">
+      <div class="c-row">
+        <div class="ico ico--r">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/></svg>
+        </div>
+        <div class="c-info">
+          <div class="t1">Tela de Pausa</div>
+          <div class="t2">Overlay fullscreen</div>
+        </div>
+      </div>
+      <div class="c-body">
+        <button class="ab ab--r" id="overlayBtn" onclick="toggleOverlay()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/></svg>
+          Ativar Pausa
+        </button>
+        <div class="pills">
+          <div class="pill" data-type="brb" onclick="setOverlayType('brb')">Voltamos Já</div>
+          <div class="pill" data-type="interval" onclick="setOverlayType('interval')">Intervalo</div>
+          <div class="pill" data-type="technical" onclick="setOverlayType('technical')">Técnica</div>
+          <div class="pill" data-type="custom" onclick="setOverlayType('custom')">Custom</div>
+        </div>
+        <input type="text" id="overlayText" placeholder="Texto personalizado..." style="display:none;margin-top:8px" oninput="updateOverlayText()" />
+
+        <!-- BRB Config -->
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3)">Config da Tela</div>
+          <input type="text" id="brbNextMatch" placeholder="Proximo jogo (ex: DARK KNIGHTS vs PHANTOM)" oninput="updateBrb()" />
+          <input type="text" id="brbNextTime" placeholder="Horario (ex: 15:30)" oninput="updateBrb()" />
+          <input type="text" id="brbMessage" placeholder="Mensagem (default: VOLTAMOS JA)" oninput="updateBrb()" />
+          <div style="font-size:10px;font-weight:600;color:var(--text-3);margin-top:4px">Resultados</div>
+          <div id="brbResultsList" style="display:flex;flex-direction:column;gap:4px"></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input type="text" id="brbT1" placeholder="Time 1" style="flex:1" />
+            <input type="number" id="brbS1" placeholder="0" style="width:55px;text-align:center;font-size:18px;font-weight:700;font-family:'Inter',sans-serif;padding:8px 4px;background:#1a1a2e;color:var(--purple);border-color:var(--purple)" />
+            <span style="color:var(--text-3);align-self:center;font-size:14px;font-weight:700">x</span>
+            <input type="number" id="brbS2" placeholder="0" style="width:55px;text-align:center;font-size:18px;font-weight:700;font-family:'Inter',sans-serif;padding:8px 4px;background:#1a1a2e;color:var(--purple);border-color:var(--purple)" />
+            <input type="text" id="brbT2" placeholder="Time 2" style="flex:1" />
+            <button class="b b-p b-sm" onclick="addResult()">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label">Conteúdo</div>
+
+    <!-- COUNTDOWN -->
+    <div class="c">
+      <div class="c-row">
+        <div class="ico ico--a">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="c-info">
+          <div class="t1">Countdown</div>
+          <div class="t2">Timer regressivo</div>
+        </div>
+      </div>
+      <div class="c-body">
+        <div class="cd-row" id="countdownControls">
+          <input type="number" id="countdownMin" value="5" min="1" max="60" />
+          <div class="cd-unit">min</div>
+          <button class="b b-p" style="flex:1" onclick="startCountdown()">Iniciar</button>
+        </div>
+        <button class="b b-d b-full" id="countdownStop" style="display:none" onclick="stopCountdown()">Parar</button>
+      </div>
+    </div>
+
+    <!-- MVP + TRIVIA row -->
+    <div class="c">
+      <div class="c-row" style="margin-bottom:0">
+        <div class="ico ico--g">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 7 7 7"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 17 7 17 7"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </div>
+        <div class="c-info">
+          <div class="t1">MVP do Mapa</div>
+          <div class="t2">Card do melhor jogador</div>
+        </div>
+        <button class="b b-g b-sm" id="mvpBtn" onclick="toggleMvp()">Mostrar</button>
+      </div>
+    </div>
+
+    <div class="c">
+      <div class="c-row">
+        <div class="ico ico--b">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div class="c-info">
+          <div class="t1">Trivia</div>
+          <div class="t2">Info popup na HUD</div>
+        </div>
+      </div>
+      <div class="c-body">
+        <div class="tri-inputs">
+          <input type="text" id="triviaTitle" placeholder="Título..." />
+          <input type="text" id="triviaContent" placeholder="Conteúdo..." />
+        </div>
+        <div class="tri-btns">
+          <button class="b b-p" style="flex:1" onclick="sendTrivia()">Enviar</button>
+          <button class="b b-g b-sm" onclick="hideTrivia()">Ocultar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="label">Elementos</div>
+
+    <div class="tg">
+      <div class="ti" id="toggle-boxes" onclick="toggle('boxes')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="ti-name">Players</div>
+        <div class="ti-dot"></div>
+      </div>
+      <div class="ti" id="toggle-scoreboard" onclick="toggle('scoreboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <div class="ti-name">Placar</div>
+        <div class="ti-dot"></div>
+      </div>
+      <div class="ti" id="toggle-killfeed" onclick="toggle('killfeed')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 2.5 19 19"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6a6 6 0 0 1 6 6"/><circle cx="12" cy="12" r="2"/></svg>
+        <div class="ti-name">Killfeed</div>
+        <div class="ti-dot"></div>
+      </div>
+      <div class="ti" id="toggle-radar" onclick="toggle('radar')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/></svg>
+        <div class="ti-name">Radar</div>
+        <div class="ti-dot"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    var sock = io(), state = {}, replayBusy = false;
+
+    sock.on('gsiStatus', function(d) {
+      document.getElementById('gsiDot').className = 'hdr-dot' + (d.connected ? ' on' : '');
+      document.getElementById('gsiLabel').textContent = d.connected ? 'LIVE' : 'OFFLINE';
+    });
+
+    // Highlight detection notification
+    sock.on('highlightDetected', function(d) {
+      var sub = document.getElementById('replaySubtitle');
+      sub.textContent = d.type.toUpperCase() + ' — ' + d.player + ' (' + d.kills + 'K) Round ' + d.round;
+      sub.style.color = 'var(--amber)';
+      // Pulse effect
+      var btn = document.getElementById('replayBtn');
+      btn.style.boxShadow = '0 0 20px rgba(245,158,11,0.4)';
+      setTimeout(function(){ btn.style.boxShadow = ''; sub.style.color = ''; }, 5000);
+    });
+
+    sock.on('obsStatus', function(d) {
+      document.getElementById('obsDot').className = 'hdr-dot' + (d.connected ? ' on' : '');
+    });
+
+    // Check OBS status on load
+    fetch('/api/obs/status').then(function(r){return r.json()}).then(function(d){
+      document.getElementById('obsDot').className = 'hdr-dot' + (d.connected ? ' on' : '');
+    }).catch(function(){});
+
+    fetch('/api/panel').then(function(r){return r.json()}).then(function(s){state=s;render()}).catch(function(){});
+    sock.on('panelUpdate', function(s){state=s;render()});
+
+    function send(p) {
+      fetch('/api/panel',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})
+        .then(function(r){return r.json()}).then(function(s){state=s;render()});
+    }
+
+    function render() {
+      ['boxes','scoreboard','killfeed','radar'].forEach(function(k) {
+        var el = document.getElementById('toggle-'+k);
+        el.className = 'ti' + (state[k] && state[k].visible ? ' on' : '');
+      });
+
+      var oOn = state.overlay && state.overlay.visible;
+      var oB = document.getElementById('overlayBtn');
+      oB.className = 'ab ab--r' + (oOn ? ' on' : '');
+      oB.innerHTML = (oOn ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg> Desativar' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/></svg> Ativar Pausa');
+
+      var ct = (state.overlay && state.overlay.type) || 'brb';
+      document.querySelectorAll('[data-type]').forEach(function(b){b.className='pill'+(b.dataset.type===ct?' on':'')});
+      document.getElementById('overlayText').style.display = ct==='custom' ? '' : 'none';
+      if (state.overlay && state.overlay.text) document.getElementById('overlayText').value = state.overlay.text;
+
+      var aOn = state.ad && state.ad.visible;
+      var aB = document.getElementById('adBtn');
+      aB.className = 'ab ab--p' + (aOn ? ' on' : '');
+      aB.innerHTML = aOn ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg> Parar' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Iniciar Propaganda';
+
+      var mOn = state.mvp && state.mvp.visible;
+      var mB = document.getElementById('mvpBtn');
+      mB.className = 'b b-sm ' + (mOn ? 'b-g on' : 'b-g');
+      mB.textContent = mOn ? 'Ocultar' : 'Mostrar';
+
+      var cdOn = state.countdown && state.countdown.visible;
+      document.getElementById('countdownControls').style.display = cdOn ? 'none' : '';
+      document.getElementById('countdownStop').style.display = cdOn ? '' : 'none';
+
+      if (state.trivia) {
+        document.getElementById('triviaTitle').value = state.trivia.title || '';
+        document.getElementById('triviaContent').value = state.trivia.content || '';
+      }
+
+      // BRB fields
+      if (state.brb) {
+        document.getElementById('brbNextMatch').value = state.brb.nextMatch || '';
+        document.getElementById('brbNextTime').value = state.brb.nextTime || '';
+        document.getElementById('brbMessage').value = state.brb.message || '';
+        var list = document.getElementById('brbResultsList');
+        list.innerHTML = '';
+        if (state.brb.lastResults) {
+          state.brb.lastResults.forEach(function(r, i) {
+            var d = document.createElement('div');
+            d.style.cssText = 'display:flex;align-items:center;gap:4px;font-size:12px;padding:4px 8px;background:var(--bg);border-radius:6px;border:1px solid var(--border)';
+            d.innerHTML = '<span style="flex:1;color:var(--text)">' + r.team1 + ' ' + r.score1 + ' x ' + r.score2 + ' ' + r.team2 + '</span><span onclick="removeResult('+i+')" style="color:var(--red);cursor:pointer;font-size:14px">×</span>';
+            list.appendChild(d);
+          });
+        }
+      }
+    }
+
+    function toggle(k){var c=state[k]||{visible:true};var o={};o[k]={visible:!c.visible};send(o)}
+    function toggleOverlay(){var c=state.overlay||{visible:false,type:'brb',text:''};send({overlay:{visible:!c.visible,type:c.type,text:c.text}})}
+    function setOverlayType(t){var c=state.overlay||{visible:false,type:'brb',text:''};send({overlay:{visible:c.visible,type:t,text:c.text}})}
+    function updateOverlayText(){var c=state.overlay||{visible:false,type:'custom',text:''};send({overlay:{visible:c.visible,type:c.type,text:document.getElementById('overlayText').value}})}
+    function toggleAd(){var c=state.ad||{visible:false};send({ad:{visible:!c.visible}})}
+    function toggleMvp(){var c=state.mvp||{visible:false};send({mvp:{visible:!c.visible}})}
+    function startCountdown(){var m=parseInt(document.getElementById('countdownMin').value)||5;send({countdown:{visible:true,targetTime:new Date(Date.now()+m*60000).toISOString()}})}
+    function stopCountdown(){send({countdown:{visible:false,targetTime:''}})}
+    function sendTrivia(){send({trivia:{visible:true,title:document.getElementById('triviaTitle').value,content:document.getElementById('triviaContent').value}})}
+
+    var hasReplay = false;
+
+    function enablePlayBtns(){
+      ['playT1Btn','playT2Btn'].forEach(function(id){
+        var b=document.getElementById(id);
+        b.style.opacity='1';b.style.pointerEvents='auto';
+      });
+    }
+
+    function triggerReplay(){
+      if(replayBusy) return;
+      replayBusy = true;
+      var btn = document.getElementById('replayBtn');
+      var fb = document.getElementById('replayFeedback');
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> Salvando...';
+      btn.style.opacity = '0.6';
+      fetch('/api/obs/replay',{method:'POST'}).then(function(r){return r.json()}).then(function(d){
+        if(d.success){
+          fb.style.display='';fb.style.color='var(--green)';fb.textContent='Replay salvo!';
+          hasReplay = true;
+          enablePlayBtns();
+        } else {
+          fb.style.display='';fb.style.color='var(--red)';fb.textContent='Erro ao salvar';
+        }
+        btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> Salvar Replay';
+        btn.style.opacity='1';replayBusy=false;
+        setTimeout(function(){fb.style.display='none'},3000);
+      }).catch(function(){
+        fb.style.display='';fb.style.color='var(--red)';fb.textContent='OBS nao conectado';
+        btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> Salvar Replay';
+        btn.style.opacity='1';replayBusy=false;
+        setTimeout(function(){fb.style.display='none'},3000);
+      });
+    }
+
+    function playReplay(team){
+      if(!hasReplay) return;
+      var fb = document.getElementById('replayFeedback');
+      fetch('/api/obs/replay/play',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({team:team})}).then(function(r){return r.json()}).then(function(d){
+        if(d.success){
+          fb.style.display='';fb.style.color='var(--purple)';fb.textContent='Replay Time '+team+' rodando...';
+          // Disable buttons during replay
+          ['playT1Btn','playT2Btn'].forEach(function(id){
+            var b=document.getElementById(id);b.style.opacity='0.4';b.style.pointerEvents='none';
+          });
+          // Re-enable after 32s
+          setTimeout(function(){enablePlayBtns();fb.style.display='none'},32000);
+        }
+      }).catch(function(){
+        fb.style.display='';fb.style.color='var(--red)';fb.textContent='Erro ao rodar replay';
+        setTimeout(function(){fb.style.display='none'},3000);
+      });
+    }
+    function hideTrivia(){send({trivia:{visible:false,title:state.trivia.title,content:state.trivia.content}})}
+
+    function updateBrb(){
+      var brb = state.brb || {nextMatch:'',nextTime:'',lastResults:[],sponsors:[],message:'VOLTAMOS JÁ'};
+      brb.nextMatch = document.getElementById('brbNextMatch').value;
+      brb.nextTime = document.getElementById('brbNextTime').value;
+      brb.message = document.getElementById('brbMessage').value || 'VOLTAMOS JÁ';
+      send({brb:brb});
+    }
+
+    function addResult(){
+      var t1=document.getElementById('brbT1').value;
+      var t2=document.getElementById('brbT2').value;
+      var s1=parseInt(document.getElementById('brbS1').value)||0;
+      var s2=parseInt(document.getElementById('brbS2').value)||0;
+      if(!t1||!t2) return;
+      var brb = state.brb || {nextMatch:'',nextTime:'',lastResults:[],sponsors:[],message:'VOLTAMOS JÁ'};
+      if(!brb.lastResults) brb.lastResults=[];
+      brb.lastResults.push({team1:t1,team2:t2,score1:s1,score2:s2});
+      send({brb:brb});
+      document.getElementById('brbT1').value='';
+      document.getElementById('brbT2').value='';
+      document.getElementById('brbS1').value='';
+      document.getElementById('brbS2').value='';
+    }
+
+    function removeResult(idx){
+      var brb = state.brb || {nextMatch:'',nextTime:'',lastResults:[],sponsors:[],message:'VOLTAMOS JÁ'};
+      brb.lastResults.splice(idx,1);
+      send({brb:brb});
+    }
+  </script>
+</body>
+</html>

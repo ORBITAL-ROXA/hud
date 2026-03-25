@@ -13,6 +13,1090 @@
   </head>
   <body>
     <div id="root"></div>
-    
+
+    <!-- Sponsor Box -->
+    <div id="sponsor-box" style="
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(calc(-50% - 310px - 110px));
+      width: 260px;
+      height: 250px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 9999;
+      overflow: hidden;
+      padding: 16px;
+    ">
+      <img id="sponsor-img" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(1.05);" />
+    </div>
+    <script>
+      (function() {
+        var box = document.getElementById('sponsor-box');
+        var img = document.getElementById('sponsor-img');
+        function loadSponsor() {
+          fetch('/api/sponsor').then(function(res) {
+            if (res.ok) {
+              img.src = '/api/sponsor?t=' + Date.now();
+              box.style.display = 'flex';
+            } else {
+              box.style.display = 'none';
+            }
+          }).catch(function() { box.style.display = 'none'; });
+        }
+        loadSponsor();
+        setInterval(loadSponsor, 10000);
+      })();
+    </script>
+
+    <!-- Replay Overlay -->
+    <div id="replay-screen" style="
+      position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: none; z-index: 10002;
+      background: #09090B;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    ">
+      <div style="
+        position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+        font-family: 'Orbitron', sans-serif;
+        font-size: 14px; font-weight: 700;
+        letter-spacing: 0.2em; color: #A855F7;
+        text-transform: uppercase;
+        text-shadow: 0 0 20px rgba(168,85,247,0.5);
+        display: flex; align-items: center; gap: 10px;
+      ">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        INSTANT REPLAY
+      </div>
+      <video id="replay-video" style="
+        max-width: 90vw; max-height: 80vh;
+        border: 2px solid rgba(168,85,247,0.3);
+        box-shadow: 0 0 60px rgba(168,85,247,0.15);
+      " autoplay></video>
+    </div>
+
+    <!-- Ad / Propaganda Overlay -->
+    <div id="ad-screen" style="
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: none;
+      background: #0A0A0A;
+      z-index: 10002;
+      font-family: 'Rajdhani', sans-serif;
+      color: #E2E8F0;
+      overflow: hidden;
+    ">
+      <!-- Scene 1: Logo -->
+      <div id="ad-scene1" style="
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        opacity: 0; transition: opacity 0.8s ease;
+      ">
+        <div style="
+          width: 60px; height: 60px; border: 2px solid #A855F7;
+          transform: rotate(45deg); margin-bottom: 24px;
+          box-shadow: 0 0 25px rgba(168,85,247,0.4);
+          display: flex; align-items: center; justify-content: center;
+        ">
+          <span style="transform:rotate(-45deg);font-family:'Orbitron',sans-serif;font-size:24px;font-weight:700;color:#A855F7;">O</span>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:72px;font-weight:700;letter-spacing:0.15em;display:flex;gap:16px;">
+          <span style="color:#E2E8F0">ORBITAL</span>
+          <span style="color:#A855F7;text-shadow:0 0 50px rgba(168,85,247,0.6)">ROXA</span>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:20px;font-weight:600;letter-spacing:0.5em;color:#94A3B8;margin-top:12px;">STORE</div>
+      </div>
+
+      <!-- Scene 2: Product -->
+      <div id="ad-scene2" style="
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center; gap: 60px;
+        opacity: 0; transition: opacity 0.8s ease;
+      ">
+        <div style="
+          width: 320px; height: 380px;
+          background: linear-gradient(145deg, #1a1a2e 0%, #0d0d1a 40%, #1a1a2e 100%);
+          border: 1px solid rgba(168,85,247,0.25); border-radius: 4px;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          box-shadow: 0 0 80px rgba(168,85,247,0.15);
+          position: relative; overflow: hidden;
+        ">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#A855F7,transparent);"></div>
+          <div style="font-size:100px;filter:drop-shadow(0 0 20px rgba(168,85,247,0.3))">👕</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.15em;color:#A855F7;margin-top:16px;text-shadow:0 0 15px rgba(168,85,247,0.5)">ORBITAL ROXA</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.2em;color:#64748B;margin-top:4px">EDITION 001</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;color:#A855F7;margin-bottom:4px">CAMISETA</div>
+            <div style="font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:#E2E8F0;line-height:1.1">ORBITAL ROXA<br/>STREETWEAR</div>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <span style="font-size:12px;font-weight:600;color:#94A3B8;padding:4px 10px;border:1px solid #2A2A2A;border-radius:2px">100% Algodão</span>
+            <span style="font-size:12px;font-weight:600;color:#94A3B8;padding:4px 10px;border:1px solid #2A2A2A;border-radius:2px">Unissex</span>
+            <span style="font-size:12px;font-weight:600;color:#94A3B8;padding:4px 10px;border:1px solid #2A2A2A;border-radius:2px">P ao GG</span>
+          </div>
+          <div style="font-size:14px;color:#64748B;max-width:280px;line-height:1.5">Vista o game. Design exclusivo com a identidade ORBITAL ROXA para quem vive o competitivo.</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:36px;font-weight:700;color:#E2E8F0;display:flex;align-items:baseline;gap:4px">
+            <span style="font-size:18px;color:#94A3B8">R$</span><span>89</span><span style="font-size:18px;color:#94A3B8">,90</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3: Features -->
+      <div id="ad-scene3" style="
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+        opacity: 0; transition: opacity 0.8s ease;
+      ">
+        <div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.3em;color:#A855F7;text-align:center;margin-bottom:8px">POR QUE ESCOLHER</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:40px;font-weight:700;letter-spacing:0.1em;color:#E2E8F0;text-align:center">ORBITAL ROXA?</div>
+        </div>
+        <div style="display:flex;gap:24px;">
+          <div class="ad-feat" style="width:180px;padding:28px 16px;background:linear-gradient(180deg,rgba(168,85,247,0.06) 0%,rgba(0,0,0,0.4) 100%);border:1px solid rgba(168,85,247,0.15);border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;overflow:hidden">
+            <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,0.5),transparent)"></div>
+            <div style="font-size:36px">🎮</div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;color:#E2E8F0;text-align:center">FEITO POR GAMERS</div>
+          </div>
+          <div class="ad-feat" style="width:180px;padding:28px 16px;background:linear-gradient(180deg,rgba(168,85,247,0.06) 0%,rgba(0,0,0,0.4) 100%);border:1px solid rgba(168,85,247,0.15);border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;overflow:hidden">
+            <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,0.5),transparent)"></div>
+            <div style="font-size:36px">🏆</div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;color:#E2E8F0;text-align:center">PARA CAMPEÕES</div>
+          </div>
+          <div class="ad-feat" style="width:180px;padding:28px 16px;background:linear-gradient(180deg,rgba(168,85,247,0.06) 0%,rgba(0,0,0,0.4) 100%);border:1px solid rgba(168,85,247,0.15);border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;overflow:hidden">
+            <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,0.5),transparent)"></div>
+            <div style="font-size:36px">💜</div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;color:#E2E8F0;text-align:center">ESTILO ÚNICO</div>
+          </div>
+          <div class="ad-feat" style="width:180px;padding:28px 16px;background:linear-gradient(180deg,rgba(168,85,247,0.06) 0%,rgba(0,0,0,0.4) 100%);border:1px solid rgba(168,85,247,0.15);border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;overflow:hidden">
+            <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,0.5),transparent)"></div>
+            <div style="font-size:36px">🚀</div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;color:#E2E8F0;text-align:center">ENVIO RÁPIDO</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 4: CTA -->
+      <div id="ad-scene4" style="
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+        opacity: 0; transition: opacity 0.8s ease;
+      ">
+        <div style="width:44px;height:44px;border:2px solid #A855F7;transform:rotate(45deg);margin-bottom:8px;box-shadow:0 0 25px rgba(168,85,247,0.4);display:flex;align-items:center;justify-content:center">
+          <span style="transform:rotate(-45deg);font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;color:#A855F7">O</span>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:56px;font-weight:700;letter-spacing:0.12em;display:flex;gap:14px">
+          <span style="color:#E2E8F0">ORBITAL</span>
+          <span style="color:#A855F7;text-shadow:0 0 35px rgba(168,85,247,0.5)">ROXA</span>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:600;letter-spacing:0.4em;color:#94A3B8">STORE — STREETWEAR GAMER</div>
+        <div style="width:200px;height:2px;background:#A855F7;box-shadow:0 0 10px rgba(168,85,247,0.5);margin:8px 0"></div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:#C084FC;letter-spacing:0.08em">orbitalroxa.com.br</div>
+        <div style="margin-top:16px;padding:12px 40px;border:1px solid #A855F7;border-radius:2px;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.2em;color:#A855F7;box-shadow:0 0 20px rgba(168,85,247,0.2)">COMPRE AGORA</div>
+      </div>
+
+      <!-- Scanlines overlay -->
+      <div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);z-index:1"></div>
+
+      <!-- Corner brackets -->
+      <div style="position:absolute;top:40px;left:40px;width:30px;height:30px;border-top:2px solid #A855F7;border-left:2px solid #A855F7;opacity:0.5;z-index:1"></div>
+      <div style="position:absolute;top:40px;right:40px;width:30px;height:30px;border-top:2px solid #A855F7;border-right:2px solid #A855F7;opacity:0.5;z-index:1"></div>
+      <div style="position:absolute;bottom:40px;left:40px;width:30px;height:30px;border-bottom:2px solid #A855F7;border-left:2px solid #A855F7;opacity:0.5;z-index:1"></div>
+      <div style="position:absolute;bottom:40px;right:40px;width:30px;height:30px;border-bottom:2px solid #A855F7;border-right:2px solid #A855F7;opacity:0.5;z-index:1"></div>
+
+      <!-- Audio elements -->
+      <audio id="ad-music" preload="auto"><source src="/api/ad/musica.mp3" type="audio/mpeg"></audio>
+      <audio id="ad-narration" preload="auto"><source src="/api/ad/narracao.mp3" type="audio/mpeg"></audio>
+    </div>
+
+    <!-- Match Result Screen -->
+    <div id="result-screen" style="
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0A0A0A;
+      z-index: 10001;
+      font-family: 'Rajdhani', sans-serif;
+      color: #E2E8F0;
+    ">
+      <!-- Header -->
+      <div id="result-header" style="
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-bottom: 32px;
+      ">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <img id="result-ct-logo" style="width:64px;height:64px;object-fit:contain;" />
+          <div id="result-ct-name" style="font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#0c9852;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.2em;color:#94A3B8;margin-bottom:4px;">RESULTADO FINAL</div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span id="result-ct-score" style="font-family:'Orbitron',sans-serif;font-size:48px;font-weight:700;color:#0c9852;"></span>
+            <span style="font-family:'Orbitron',sans-serif;font-size:20px;color:#94A3B8;">:</span>
+            <span id="result-t-score" style="font-family:'Orbitron',sans-serif;font-size:48px;font-weight:700;color:#f22222;"></span>
+          </div>
+          <div id="result-map" style="font-size:13px;color:#94A3B8;margin-top:4px;text-transform:uppercase;letter-spacing:0.15em;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <img id="result-t-logo" style="width:64px;height:64px;object-fit:contain;" />
+          <div id="result-t-name" style="font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#f22222;"></div>
+        </div>
+      </div>
+
+      <!-- Stats Table -->
+      <div style="display:flex;gap:24px;width:90%;max-width:1100px;">
+        <!-- CT Table -->
+        <div style="flex:1;">
+          <table id="result-ct-table" style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="border-bottom:2px solid #0c9852;">
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#0c9852;padding:8px 6px;text-align:left;">Jogador</th>
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#0c9852;padding:8px 6px;text-align:center;">K</th>
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#0c9852;padding:8px 6px;text-align:center;">D</th>
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#0c9852;padding:8px 6px;text-align:center;">A</th>
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#0c9852;padding:8px 6px;text-align:center;">ADR</th>
+              </tr>
+            </thead>
+            <tbody id="result-ct-body"></tbody>
+          </table>
+        </div>
+        <!-- T Table -->
+        <div style="flex:1;">
+          <table id="result-t-table" style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="border-bottom:2px solid #f22222;">
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#f22222;padding:8px 6px;text-align:left;">Jogador</th>
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#f22222;padding:8px 6px;text-align:center;">K</th>
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#f22222;padding:8px 6px;text-align:center;">D</th>
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#f22222;padding:8px 6px;text-align:center;">A</th>
+                <th style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#f22222;padding:8px 6px;text-align:center;">ADR</th>
+              </tr>
+            </thead>
+            <tbody id="result-t-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORBITAL branding -->
+      <div style="margin-top:32px;display:flex;align-items:center;gap:8px;">
+        <span style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;">ORBITAL</span>
+        <span style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#A855F7;">ROXA</span>
+      </div>
+    </div>
+
+    <!-- BRB / Interval Overlay -->
+    <div id="overlay-screen" style="
+      position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: none; z-index: 10000;
+      font-family: 'Inter', 'Rajdhani', sans-serif;
+      overflow: hidden;
+    ">
+      <!-- Video background -->
+      <video id="brb-video" muted loop playsinline style="
+        position: absolute; top: 0; left: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+      "></video>
+
+      <!-- Dark overlay on video -->
+      <div style="
+        position: absolute; top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.35);
+      "></div>
+
+      <!-- Diagonal triangle (decoration only) -->
+      <div style="
+        position: absolute; top: 0; right: 0;
+        width: 100%; height: calc(100% - 160px);
+        background: rgba(168,85,247,0.92);
+        clip-path: polygon(82% 0%, 100% 0%, 100% 100%, 62% 100%);
+        pointer-events: none;
+      "></div>
+
+      <!-- Content (positioned on right side) -->
+      <div style="
+        position: absolute; top: 0; right: 0;
+        width: 25%; height: calc(100% - 160px);
+        display: flex; flex-direction: column;
+        justify-content: center; align-items: center;
+        padding: 40px 30px; gap: 16px;
+        z-index: 1;
+      ">
+        <!-- Logo mark -->
+        <div style="
+          width: 50px; height: 50px; border: 2px solid rgba(255,255,255,0.5);
+          transform: rotate(45deg); display: grid; place-items: center;
+          margin-bottom: 8px;
+        ">
+          <span style="transform:rotate(-45deg);font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:white">O</span>
+        </div>
+
+        <div id="overlay-title" style="
+          font-family: 'Orbitron', sans-serif;
+          font-size: 32px; font-weight: 700;
+          text-transform: uppercase; letter-spacing: 0.15em;
+          color: white; text-align: center;
+          text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+          line-height: 1.2;
+        ">VOLTAMOS JA</div>
+
+        <div id="overlay-text" style="
+          font-size: 14px; font-weight: 500;
+          color: rgba(255,255,255,0.75); text-align: center;
+          letter-spacing: 0.05em; max-width: 280px;
+        "></div>
+
+        <!-- Glow divider -->
+        <div style="width:60px;height:2px;background:rgba(255,255,255,0.4);box-shadow:0 0 8px rgba(255,255,255,0.2);margin:4px 0"></div>
+
+        <!-- Next match info -->
+        <div id="brb-next" style="
+          margin-top: 8px; padding: 16px 20px;
+          background: rgba(0,0,0,0.3); border-radius: 8px;
+          border: 1px solid rgba(255,255,255,0.12);
+          text-align: center; display: none; min-width: 200px;
+        ">
+          <div style="font-family:'Orbitron',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.2em;color:rgba(255,255,255,0.45);text-transform:uppercase;margin-bottom:8px">Proximo Jogo</div>
+          <div id="brb-next-match" style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:white;letter-spacing:0.05em"></div>
+          <div id="brb-next-time" style="font-size:12px;color:rgba(255,255,255,0.55);margin-top:4px"></div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="
+        position: absolute; bottom: 0; left: 0; right: 0;
+        height: 160px; background: #0A0A0A;
+        border-top: 2px solid #A855F7;
+        display: flex; align-items: center;
+        padding: 0 50px; gap: 0;
+      ">
+        <!-- Logo -->
+        <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;padding-right:30px">
+          <div style="width:36px;height:36px;border:1.5px solid #A855F7;transform:rotate(45deg);display:grid;place-items:center;border-radius:3px">
+            <span style="transform:rotate(-45deg);font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:#A855F7">O</span>
+          </div>
+          <div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;letter-spacing:0.1em">
+              <span style="color:#E2E8F0">ORBITAL</span> <span style="color:#A855F7">ROXA</span>
+            </div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:600;letter-spacing:0.2em;color:#52525B;margin-top:2px">CHAMPIONSHIP SERIES</div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div style="width:1px;height:60%;background:#1E1E22"></div>
+
+        <!-- Results section -->
+        <div style="flex:1;padding:0 30px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+          <div style="font-family:'Orbitron',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.2em;color:#52525B;text-transform:uppercase">Resultados</div>
+          <div id="brb-results" style="
+            display: flex; align-items: center; gap: 32px;
+            flex-wrap: wrap;
+          "></div>
+        </div>
+
+        <!-- Divider -->
+        <div style="width:1px;height:60%;background:#1E1E22"></div>
+
+        <!-- Sponsors section -->
+        <div style="padding-left:30px;display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0">
+          <div style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:600;letter-spacing:0.2em;color:#52525B;text-transform:uppercase">Patrocinadores</div>
+          <div id="brb-sponsors" style="display:flex;align-items:center;gap:24px">
+            <img src="/api/sponsor" style="max-height:60px;max-width:160px;object-fit:contain;filter:brightness(1.1)" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Scanlines -->
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);pointer-events:none"></div>
+    </div>
+
+    <!-- MVP Card -->
+    <div id="mvp-card" style="
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid #A855F7;
+      padding: 32px 48px;
+      z-index: 9999;
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.3);
+      font-family: 'Rajdhani', sans-serif;
+      color: #E2E8F0;
+      min-width: 320px;
+    ">
+      <div style="
+        font-family: 'Orbitron', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: #C084FC;
+        margin-bottom: 8px;
+      ">MVP DO MAPA</div>
+      <div id="mvp-name" style="
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      "></div>
+      <div id="mvp-stats" style="
+        display: flex;
+        gap: 24px;
+        font-size: 14px;
+        color: #94A3B8;
+      "></div>
+    </div>
+
+    <!-- Countdown Timer -->
+    <div id="countdown-box" style="
+      position: fixed;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid #A855F7;
+      padding: 8px 24px;
+      z-index: 9998;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+      font-family: 'Rajdhani', sans-serif;
+      color: #E2E8F0;
+    ">
+      <div style="
+        font-family: 'Orbitron', sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: #C084FC;
+        margin-bottom: 2px;
+      ">PARTIDA COMEÇA EM</div>
+      <div id="countdown-timer" style="
+        font-family: 'Orbitron', sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      ">--:--</div>
+    </div>
+
+    <!-- Trivia Box -->
+    <div id="trivia-box" style="
+      position: fixed;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.8);
+      border: 1px solid #A855F7;
+      padding: 12px 28px;
+      z-index: 9998;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif;
+      color: #E2E8F0;
+      transition: opacity 0.4s ease;
+    ">
+      <div id="trivia-title" style="
+        font-family: 'Orbitron', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: #C084FC;
+        margin-bottom: 4px;
+      "></div>
+      <div id="trivia-content" style="
+        font-size: 16px;
+        font-weight: 500;
+      "></div>
+    </div>
+
+    <!-- Killfeed -->
+    <div id="killfeed" style="
+      position: fixed;
+      top: 60px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 9997;
+      font-family: 'Rajdhani', sans-serif;
+    "></div>
+
+    <!-- Panel Control Script (Socket.IO) -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      (function() {
+        var sock = io();
+        var triviaBox = document.getElementById('trivia-box');
+        var triviaTitle = document.getElementById('trivia-title');
+        var triviaContent = document.getElementById('trivia-content');
+        var killfeedEl = document.getElementById('killfeed');
+        var overlayScreen = document.getElementById('overlay-screen');
+        var overlayTitle = document.getElementById('overlay-title');
+        var overlayText = document.getElementById('overlay-text');
+        var mvpCard = document.getElementById('mvp-card');
+        var mvpName = document.getElementById('mvp-name');
+        var mvpStats = document.getElementById('mvp-stats');
+        var countdownBox = document.getElementById('countdown-box');
+        var countdownTimer = document.getElementById('countdown-timer');
+        var countdownInterval = null;
+
+        // Load initial panel state
+        fetch('/api/panel').then(function(res) {
+          if (res.ok) return res.json();
+        }).then(function(state) {
+          if (state) applyPanel(state);
+        }).catch(function() {});
+
+        // Listen for live updates
+        sock.on('panelUpdate', function(state) {
+          applyPanel(state);
+        });
+
+        function applyPanel(state) {
+          // Trivia
+          if (state.trivia) {
+            if (state.trivia.visible && (state.trivia.title || state.trivia.content)) {
+              triviaTitle.textContent = state.trivia.title || '';
+              triviaContent.textContent = state.trivia.content || '';
+              fadeIn(triviaBox);
+            } else {
+              fadeOut(triviaBox);
+            }
+          }
+
+          // Killfeed visibility (injected killfeed)
+          if (state.killfeed) {
+            state.killfeed.visible ? fadeIn(killfeedEl) : fadeOut(killfeedEl);
+          }
+
+          // Player boxes (original HUD elements)
+          if (state.boxes) {
+            var boxesLeft = document.querySelector('.boxes.left');
+            var boxesRight = document.querySelector('.boxes.right');
+            if (state.boxes.visible) { fadeIn(boxesLeft, ''); fadeIn(boxesRight, ''); }
+            else { fadeOut(boxesLeft); fadeOut(boxesRight); }
+          }
+
+          // Radar (original HUD element)
+          if (state.radar) {
+            var radar = document.getElementById('radar_maps_container');
+            state.radar.visible ? fadeIn(radar, '') : fadeOut(radar);
+          }
+
+          // Scoreboard (original HUD element)
+          if (state.scoreboard) {
+            var scoreboard = document.getElementById('encapsulator');
+            state.scoreboard.visible ? fadeIn(scoreboard, '') : fadeOut(scoreboard);
+          }
+
+          // BRB / Interval Overlay
+          if (state.overlay) {
+            var brbVideo = document.getElementById('brb-video');
+            if (state.overlay.visible) {
+              var titles = {
+                brb: 'VOLTAMOS JÁ',
+                interval: 'INTERVALO',
+                technical: 'PAUSA TÉCNICA',
+                custom: state.overlay.text || ''
+              };
+              overlayTitle.textContent = titles[state.overlay.type] || 'VOLTAMOS JÁ';
+              overlayText.textContent = state.overlay.type === 'custom' ? (state.overlay.text || '') : '';
+
+              // Load background video
+              if (!brbVideo.src || brbVideo.src.indexOf('background.mp4') === -1) {
+                brbVideo.src = '/api/brb/background.mp4';
+              }
+              brbVideo.play().catch(function(){});
+
+              // Apply BRB data
+              if (state.brb) {
+                // Next match
+                var nextEl = document.getElementById('brb-next');
+                if (state.brb.nextMatch) {
+                  nextEl.style.display = '';
+                  document.getElementById('brb-next-match').textContent = state.brb.nextMatch;
+                  document.getElementById('brb-next-time').textContent = state.brb.nextTime || '';
+                } else {
+                  nextEl.style.display = 'none';
+                }
+
+                // Message override
+                if (state.brb.message) {
+                  overlayTitle.textContent = state.brb.message;
+                }
+
+                // Results
+                var resultsEl = document.getElementById('brb-results');
+                resultsEl.innerHTML = '';
+                if (state.brb.lastResults && state.brb.lastResults.length > 0) {
+                  state.brb.lastResults.forEach(function(r) {
+                    var won1 = r.score1 > r.score2;
+                    var item = document.createElement('div');
+                    item.style.cssText = 'display:flex;align-items:center;gap:12px;white-space:nowrap;padding:8px 16px;background:#111113;border:1px solid #1E1E22;border-radius:6px';
+                    item.innerHTML = '<span style="font-family:Inter,sans-serif;font-size:15px;font-weight:' + (won1?'700':'500') + ';color:' + (won1?'#E2E8F0':'#52525B') + '">' + r.team1 + '</span>' +
+                      '<span style="font-family:Orbitron,sans-serif;font-size:18px;font-weight:700;color:' + (won1?'#A855F7':'#52525B') + '">' + r.score1 + '</span>' +
+                      '<span style="color:#3F3F46;font-size:12px;font-weight:600">x</span>' +
+                      '<span style="font-family:Orbitron,sans-serif;font-size:18px;font-weight:700;color:' + (!won1?'#A855F7':'#52525B') + '">' + r.score2 + '</span>' +
+                      '<span style="font-family:Inter,sans-serif;font-size:15px;font-weight:' + (!won1?'700':'500') + ';color:' + (!won1?'#E2E8F0':'#52525B') + '">' + r.team2 + '</span>';
+                    resultsEl.appendChild(item);
+                  });
+                }
+              }
+
+              fadeIn(overlayScreen);
+            } else {
+              fadeOut(overlayScreen);
+              brbVideo.pause();
+            }
+          }
+
+          // MVP Card
+          if (state.mvp) {
+            if (state.mvp.visible) {
+              showMvp();
+            } else {
+              fadeOut(mvpCard);
+            }
+          }
+
+          // Countdown
+          if (state.countdown) {
+            if (state.countdown.visible && state.countdown.targetTime) {
+              startCountdown(state.countdown.targetTime);
+            } else {
+              fadeOut(countdownBox);
+              if (countdownInterval) clearInterval(countdownInterval);
+            }
+          }
+        }
+
+        // MVP: find best player from current GSI data
+        var lastPlayers = {};
+        sock.on('update', function(data) {
+          if (data && data.allplayers) lastPlayers = data.allplayers;
+        });
+
+        function showMvp() {
+          var best = null;
+          var bestScore = -1;
+          Object.entries(lastPlayers).forEach(function(entry) {
+            var p = entry[1];
+            if (p.match_stats) {
+              var score = p.match_stats.kills * 2 + p.match_stats.assists - p.match_stats.deaths;
+              if (score > bestScore) {
+                bestScore = score;
+                best = p;
+              }
+            }
+          });
+          if (best && best.match_stats) {
+            mvpName.textContent = best.name || 'Jogador';
+            mvpStats.innerHTML =
+              '<div>K: <span style="color:#E2E8F0;font-weight:700">' + best.match_stats.kills + '</span></div>' +
+              '<div>D: <span style="color:#E2E8F0;font-weight:700">' + best.match_stats.deaths + '</span></div>' +
+              '<div>A: <span style="color:#E2E8F0;font-weight:700">' + best.match_stats.assists + '</span></div>' +
+              '<div>MVPs: <span style="color:#E2E8F0;font-weight:700">' + best.match_stats.mvps + '</span></div>';
+            fadeIn(mvpCard);
+          }
+        }
+
+        // Countdown timer
+        function startCountdown(targetTime) {
+          if (countdownInterval) clearInterval(countdownInterval);
+          var target = new Date(targetTime).getTime();
+
+          function tick() {
+            var now = Date.now();
+            var diff = target - now;
+            if (diff <= 0) {
+              countdownTimer.textContent = '00:00';
+              fadeOut(countdownBox);
+              clearInterval(countdownInterval);
+              return;
+            }
+            var m = Math.floor(diff / 60000);
+            var s = Math.floor((diff % 60000) / 1000);
+            countdownTimer.textContent = m.toString().padStart(2, '0') + ':' + s.toString().padStart(2, '0');
+            fadeIn(countdownBox);
+          }
+
+          tick();
+          countdownInterval = setInterval(tick, 1000);
+        }
+
+        // Killfeed from GSI data
+        var prevKills = {};
+        var killEntries = [];
+        var CT_COLOR = '#0c9852';
+        var T_COLOR = '#f22222';
+
+        sock.on('update', function(data) {
+          if (!data || !data.allplayers) return;
+
+          Object.entries(data.allplayers).forEach(function(entry) {
+            var steamid = entry[0];
+            var player = entry[1];
+            var kills = player.match_stats ? player.match_stats.kills : 0;
+            var prev = prevKills[steamid] || 0;
+
+            if (kills > prev && prev > 0) {
+              // Find victim (someone who just died)
+              Object.entries(data.allplayers).forEach(function(vEntry) {
+                var vSteamid = vEntry[0];
+                var victim = vEntry[1];
+                if (victim.state && victim.state.health === 0 && victim.team !== player.team && vSteamid !== steamid) {
+                  var weapon = 'knife';
+                  if (player.weapons) {
+                    Object.values(player.weapons).forEach(function(w) {
+                      if (w.state === 'active') weapon = w.name.replace('weapon_', '');
+                    });
+                  }
+                  var hs = player.state && player.state.round_killhs > 0;
+                  addKill(player.name, player.team, victim.name, victim.team, weapon, hs);
+                }
+              });
+            }
+            prevKills[steamid] = kills;
+          });
+
+          // Reset on freezetime
+          if (data.round && data.round.phase === 'freezetime') {
+            killEntries = [];
+            killfeedEl.innerHTML = '';
+            prevKills = {};
+          }
+        });
+
+        function addKill(killer, killerTeam, victim, victimTeam, weapon, headshot) {
+          var entry = document.createElement('div');
+          entry.style.cssText = 'display:flex;align-items:center;gap:6px;padding:3px 10px;background:rgba(0,0,0,0.5);font-size:12px;font-weight:600;animation:killIn 0.3s ease;';
+          if (headshot) entry.style.borderRight = '2px solid #FFD700';
+
+          var kColor = killerTeam === 'CT' ? CT_COLOR : T_COLOR;
+          var vColor = victimTeam === 'CT' ? CT_COLOR : T_COLOR;
+
+          entry.innerHTML =
+            '<span style="color:' + kColor + '">' + killer + '</span>' +
+            '<span style="color:#94A3B8;font-size:10px">[' + weapon + ']</span>' +
+            (headshot ? '<span style="color:#FFD700;font-size:10px">HS</span>' : '') +
+            '<span style="color:' + vColor + '">' + victim + '</span>';
+
+          killfeedEl.insertBefore(entry, killfeedEl.firstChild);
+
+          // Max 5 entries
+          while (killfeedEl.children.length > 5) {
+            killfeedEl.removeChild(killfeedEl.lastChild);
+          }
+
+          // Auto-remove after 4s
+          setTimeout(function() {
+            if (entry.parentNode) entry.parentNode.removeChild(entry);
+          }, 4000);
+        }
+
+        // ============ MATCH RESULT SCREEN ============
+        var resultScreen = document.getElementById('result-screen');
+        var resultShowing = false;
+        var lastMapPhase = '';
+
+        sock.on('update', function(data) {
+          if (!data || !data.map) return;
+
+          var phase = data.map.phase;
+
+          // Detect gameover
+          if (phase === 'gameover' && !resultShowing) {
+            resultShowing = true;
+            showResult(data);
+          }
+
+          // Hide when new match starts (warmup/live)
+          if ((phase === 'warmup' || phase === 'live') && resultShowing) {
+            resultShowing = false;
+            fadeOut(resultScreen);
+          }
+
+          lastMapPhase = phase;
+        });
+
+        function showResult(data) {
+          var ct = data.map.team_ct || {};
+          var t = data.map.team_t || {};
+
+          // Header
+          document.getElementById('result-ct-name').textContent = ct.name || 'CT';
+          document.getElementById('result-t-name').textContent = t.name || 'T';
+          document.getElementById('result-ct-score').textContent = ct.score || 0;
+          document.getElementById('result-t-score').textContent = t.score || 0;
+
+          var mapName = (data.map.name || '').split('/').pop() || '';
+          document.getElementById('result-map').textContent = mapName.replace('de_', '');
+
+          // Logos (try team logo from API)
+          var ctLogo = document.getElementById('result-ct-logo');
+          var tLogo = document.getElementById('result-t-logo');
+          ctLogo.style.display = 'none';
+          tLogo.style.display = 'none';
+
+          // Build player tables
+          var ctPlayers = [];
+          var tPlayers = [];
+
+          if (data.allplayers) {
+            Object.values(data.allplayers).forEach(function(p) {
+              var stats = p.match_stats || {};
+              var adr = p.state ? Math.round(p.state.round_totaldmg / Math.max(1, (ct.score || 0) + (t.score || 0))) : 0;
+              var row = {
+                name: p.name || '?',
+                kills: stats.kills || 0,
+                deaths: stats.deaths || 0,
+                assists: stats.assists || 0,
+                adr: adr
+              };
+              if (p.team === 'CT') ctPlayers.push(row);
+              else tPlayers.push(row);
+            });
+          }
+
+          // Sort by kills descending
+          ctPlayers.sort(function(a, b) { return b.kills - a.kills; });
+          tPlayers.sort(function(a, b) { return b.kills - a.kills; });
+
+          populateTable('result-ct-body', ctPlayers);
+          populateTable('result-t-body', tPlayers);
+
+          fadeIn(resultScreen);
+        }
+
+        function populateTable(tbodyId, players) {
+          var tbody = document.getElementById(tbodyId);
+          tbody.innerHTML = '';
+          players.forEach(function(p, i) {
+            var tr = document.createElement('tr');
+            tr.style.borderBottom = '1px solid #1A1A1A';
+            if (i === 0) tr.style.background = 'rgba(168,85,247,0.06)';
+            tr.innerHTML =
+              '<td style="padding:10px 6px;font-size:14px;font-weight:600;">' + p.name + (i === 0 ? ' <span style="color:#A855F7;font-size:10px;">★</span>' : '') + '</td>' +
+              '<td style="padding:10px 6px;font-size:14px;font-weight:700;text-align:center;">' + p.kills + '</td>' +
+              '<td style="padding:10px 6px;font-size:14px;text-align:center;color:#94A3B8;">' + p.deaths + '</td>' +
+              '<td style="padding:10px 6px;font-size:14px;text-align:center;color:#94A3B8;">' + p.assists + '</td>' +
+              '<td style="padding:10px 6px;font-size:14px;font-weight:600;text-align:center;">' + p.adr + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+
+        // ============ AD / PROPAGANDA ============
+        var adScreen = document.getElementById('ad-screen');
+        var adMusic = document.getElementById('ad-music');
+        var adNarration = document.getElementById('ad-narration');
+        var adRunning = false;
+        var adTimeouts = [];
+
+        function startAd() {
+          if (adRunning) return;
+          adRunning = true;
+          adScreen.style.display = 'block';
+
+          // Reset all scenes
+          ['ad-scene1','ad-scene2','ad-scene3','ad-scene4'].forEach(function(id) {
+            document.getElementById(id).style.opacity = '0';
+          });
+
+          // Play audio
+          adMusic.volume = 0.25;
+          adMusic.currentTime = 0;
+          adMusic.play().catch(function(){});
+
+          adNarration.volume = 1;
+          adNarration.currentTime = 0;
+          adNarration.play().catch(function(){});
+
+          // Timeline: 21 seconds total
+          // Scene 1: 0-5s
+          adTimeouts.push(setTimeout(function() {
+            document.getElementById('ad-scene1').style.opacity = '1';
+          }, 0));
+
+          // Scene 2: 5-11s
+          adTimeouts.push(setTimeout(function() {
+            document.getElementById('ad-scene1').style.opacity = '0';
+            document.getElementById('ad-scene2').style.opacity = '1';
+          }, 5000));
+
+          // Scene 3: 11-16s
+          adTimeouts.push(setTimeout(function() {
+            document.getElementById('ad-scene2').style.opacity = '0';
+            document.getElementById('ad-scene3').style.opacity = '1';
+          }, 11000));
+
+          // Scene 4: 16-21s
+          adTimeouts.push(setTimeout(function() {
+            document.getElementById('ad-scene3').style.opacity = '0';
+            document.getElementById('ad-scene4').style.opacity = '1';
+          }, 16000));
+
+          // End: auto-stop at 21s
+          adTimeouts.push(setTimeout(function() {
+            stopAd();
+            // Auto-notify panel
+            fetch('/api/panel', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ad: { visible: false } })
+            }).catch(function(){});
+          }, 21000));
+        }
+
+        function stopAd() {
+          adRunning = false;
+          adScreen.style.display = 'none';
+          adMusic.pause();
+          adMusic.currentTime = 0;
+          adNarration.pause();
+          adNarration.currentTime = 0;
+          adTimeouts.forEach(function(t) { clearTimeout(t); });
+          adTimeouts = [];
+          ['ad-scene1','ad-scene2','ad-scene3','ad-scene4'].forEach(function(id) {
+            document.getElementById(id).style.opacity = '0';
+          });
+        }
+
+        // Listen for panel ad control
+        sock.on('panelUpdate', function(state) {
+          if (state.ad) {
+            if (state.ad.visible && !adRunning) {
+              startAd();
+            } else if (!state.ad.visible && adRunning) {
+              stopAd();
+            }
+          }
+        });
+      })();
+    </script>
+
+    <!-- Replay Script -->
+    <script>
+      (function() {
+        var replaySock = io();
+        var replayScreen = document.getElementById('replay-screen');
+        var replayVideo = document.getElementById('replay-video');
+        var replayTitle = replayScreen.querySelector('div');
+        var hideTimer = null;
+
+        replaySock.on('replayReady', function(data) {
+          // Update title with highlight info
+          var titleText = 'INSTANT REPLAY';
+          if (data.highlight) {
+            titleText = data.highlight.type.toUpperCase() + ' — ' + data.highlight.player + ' (' + data.highlight.kills + 'K)';
+          }
+          replayTitle.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> ' + titleText;
+
+          // Load replay video
+          replayVideo.src = '/api/obs/replay/file?t=' + data.timestamp;
+
+          replayVideo.onloadedmetadata = function() {
+            // Seek to the right moment if highlight detected
+            if (data.startOffset && data.startOffset > 0) {
+              replayVideo.currentTime = data.startOffset;
+            }
+
+            fadeIn(replayScreen);
+            replayVideo.play();
+
+            var stopAfter = data.duration ? (data.duration * 1000) : null;
+
+            if (stopAfter) {
+              if (hideTimer) clearTimeout(hideTimer);
+              hideTimer = setTimeout(function() {
+                fadeOut(replayScreen);
+                setTimeout(function(){ replayVideo.pause(); replayVideo.src = ''; }, 500);
+              }, stopAfter + 1000);
+            }
+          };
+
+          replayVideo.onended = function() {
+            fadeOut(replayScreen);
+            setTimeout(function(){ replayVideo.src = ''; }, 500);
+            if (hideTimer) clearTimeout(hideTimer);
+          };
+
+          setTimeout(function() {
+            fadeOut(replayScreen);
+            setTimeout(function(){ replayVideo.src = ''; }, 500);
+          }, 35000);
+        });
+
+        replaySock.on('replayEnded', function() {
+          fadeOut(replayScreen);
+          setTimeout(function(){ replayVideo.pause(); replayVideo.src = ''; }, 500);
+        });
+      })();
+    </script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap');
+      @keyframes killIn {
+        from { opacity: 0; transform: translateX(20px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .hud-fade {
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+      .hud-fade.hidden {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      .hud-fade.slide-up.hidden { transform: translateY(10px); }
+      .hud-fade.slide-down.hidden { transform: translateY(-10px); }
+      .hud-fade.scale.hidden { transform: scale(0.95); }
+    </style>
+    <script>
+      // Global fade helpers
+      function fadeIn(el, display) {
+        if (!el) return;
+        el.style.display = display || 'flex';
+        el.classList.add('hud-fade');
+        // Force reflow
+        void el.offsetWidth;
+        el.classList.remove('hidden');
+      }
+      function fadeOut(el) {
+        if (!el) return;
+        el.classList.add('hud-fade', 'hidden');
+        setTimeout(function() {
+          if (el.classList.contains('hidden')) {
+            el.style.display = 'none';
+          }
+        }, 400);
+      }
+    </script>
+
   </body>
 </html>

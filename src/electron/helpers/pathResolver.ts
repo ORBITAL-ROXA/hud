@@ -40,6 +40,24 @@ export function getDefaultHUDPath() {
   );
 }
 
+// Mobile control panel path
+export function getControlPanelPath() {
+  return path.join(
+    app.getAppPath(),
+    isDev() ? "." : "..",
+    "/src/assets/control",
+  );
+}
+
+// Orbital HUD path (new custom HUD)
+export function getOrbitalHudPath() {
+  return path.join(
+    app.getAppPath(),
+    isDev() ? "." : "..",
+    "/src/assets/orbitalHud",
+  );
+}
+
 /* If a user has a custom HUD, use that path, otherwise use the default path */
 export function getHudPath() {
   // Determine at runtime whether a custom HUD build exists under the user's home
@@ -68,4 +86,9 @@ export function getPlayerPicturesPath() {
 // Path for team logos (in uploads folder)
 export function getTeamLogosPath() {
   return path.join(getUploadsPath(), "team_logos");
+}
+
+// Path for sponsor logos (in uploads folder)
+export function getSponsorPath() {
+  return path.join(getUploadsPath(), "sponsor");
 }

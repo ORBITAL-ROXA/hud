@@ -8,8 +8,8 @@ export const NavLogo = () => {
         to="/"
         className="relative flex h-16 w-full items-center justify-center rounded-lg p-2"
       >
-        <span className="noDrag text-5xl font-bold text-primary-light">O</span>
-        <span className="noDrag text-5xl font-bold text-text">H</span>
+        <span className="noDrag font-heading text-3xl font-bold tracking-wider text-primary-light">O</span>
+        <span className="noDrag font-heading text-3xl font-bold tracking-wider text-text">R</span>
       </NavLink>
     </div>
   );

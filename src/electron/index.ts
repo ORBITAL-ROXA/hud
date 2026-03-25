@@ -5,6 +5,7 @@ import { APIRouter } from "./api/v2/api.router.js";
 import { initializeWebSocket, io } from "./api/v2/sockets/sockets.js";
 import { DevRouter } from "./configs/dev.js";
 import { checkDirectories } from "./api/v2/helpers/utilities.js";
+import { connectOBS } from "./api/v2/obs/obs.service.js";
 
 export const PORT = process.env.PORT || "1349";
 export const expressApp = express();
@@ -29,6 +30,7 @@ export const startServer = () => {
   /* Print express server successfully started and listening on specified port */
   server.listen(PORT, () => {
     console.log(`Server listening on port: ${PORT}`);
+    connectOBS(4455, "IjBanvCzLyBru738");
   });
 };
 

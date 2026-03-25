@@ -18,6 +18,7 @@ export const CoachesPage = () => {
   return (
     <section id="CoachPage" className="relative flex size-full flex-col gap-1">
       <Topbar header="Coaches" buttonText="Coach" openForm={setOpen} />
+
       <CoachForm setOpen={setOpen} open={open} />
       <CoachesTable onEdit={handleEditCoach} />
     </section>

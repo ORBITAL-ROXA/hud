@@ -1,7 +1,7 @@
 import path from "path";
 import { database } from "../../../configs/index.js";
 import fs from "fs";
-import { getPlayerPicturesPath, getTeamLogosPath, getUploadsPath } from "../../../helpers/pathResolver.js";
+import { getPlayerPicturesPath, getTeamLogosPath, getSponsorPath, getUploadsPath } from "../../../helpers/pathResolver.js";
 
 export function isDev(): boolean {
   return process.env.NODE_ENV === "development";
@@ -51,7 +51,8 @@ export function checkDirectories() {
   const playerPicturesDir = getPlayerPicturesPath();
   const teamLogosDir = getTeamLogosPath();
 
-  [uploadsDir, playerPicturesDir, teamLogosDir].forEach(createMissingDir);
+  const sponsorDir = getSponsorPath();
+  [uploadsDir, playerPicturesDir, teamLogosDir, sponsorDir].forEach(createMissingDir);
 }
 
 function createMissingDir(directory: string) {

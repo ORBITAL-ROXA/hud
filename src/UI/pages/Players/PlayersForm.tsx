@@ -88,15 +88,15 @@ export const PlayerForm = ({ open, setOpen, prefill }: PlayerFormProps) => {
     setSteamIdFormatError("");
 
     if (!username) {
-      setUsernameError("Username is required");
+      setUsernameError("Nick é obrigatório");
       isValid = false;
     }
 
     if (!steamId) {
-      setSteamIdError("SteamID64 is required");
+      setSteamIdError("SteamID64 é obrigatório");
       isValid = false;
     } else if (!/^\d{17}$/.test(steamId)) {
-      setSteamIdFormatError("SteamID64 must be 17 digits long");
+      setSteamIdFormatError("SteamID64 deve ter 17 dígitos");
       isValid = false;
     }
 
@@ -162,16 +162,15 @@ export const PlayerForm = ({ open, setOpen, prefill }: PlayerFormProps) => {
 
   return (
     <Dialog onClose={handleCancel} open={open}>
-      <h1>{isEditing && "Editing"}</h1>
       <div className="flex flex-1 border-b border-border">
         <h3 className="px-6 py-4 font-semibold">
-          {isEditing ? `Updating: ${username}` : "Create Player"}
+          {isEditing ? `Editando: ${username}` : "Criar Jogador"}
         </h3>
       </div>
       <Container>
         <div className="grid w-full flex-1 grid-cols-2 gap-4 overflow-y-scroll p-6">
           <TextInput
-            label="Username"
+            label="Nick"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
@@ -187,18 +186,18 @@ export const PlayerForm = ({ open, setOpen, prefill }: PlayerFormProps) => {
             errorMessage={steamIdError || steamIdFormatError} // Show error message below field
           />
           <TextInput
-            label="First Name"
+            label="Nome"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
           />
           <TextInput
-            label="Last Name"
+            label="Sobrenome"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
           />
           <div>
             <label htmlFor="team" className="mb-2 block font-medium text-text">
-              Team
+              Time
             </label>
             <select
               value={team}
@@ -206,7 +205,7 @@ export const PlayerForm = ({ open, setOpen, prefill }: PlayerFormProps) => {
               name="Team"
             >
               <option value="" className="p-4 text-text">
-                Team
+                Time
               </option>
               {teams.map((team) => (
                 <option
@@ -220,12 +219,12 @@ export const PlayerForm = ({ open, setOpen, prefill }: PlayerFormProps) => {
             </select>
           </div>
           <div className="mb-4">
-            <label className="mb-2 block font-medium">Country</label>
+            <label className="mb-2 block font-medium">País</label>
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
             >
-              <option value="">Country</option>
+              <option value="">País</option>
               {Object.entries(countries).map(([key, value]) => (
                 <option key={key} value={key}>
                   {value as string}
@@ -265,7 +264,7 @@ export const PlayerForm = ({ open, setOpen, prefill }: PlayerFormProps) => {
                 onClick={() => document.getElementById("avatar")?.click()}
                 className="rounded bg-primary px-4 py-2 text-white transition-colors hover:bg-primary-dark"
               >
-                Upload Avatar
+                Enviar Avatar
               </button>
 
               {/* Display the selected file name */}
@@ -279,14 +278,14 @@ export const PlayerForm = ({ open, setOpen, prefill }: PlayerFormProps) => {
       <div className="inline-flex w-full justify-end gap-2 border-t border-border p-2">
         <div className="mt-1 flex justify-end gap-1">
           {isSubmitting ? (
-            <ButtonContained disabled>Submitting...</ButtonContained>
+            <ButtonContained disabled>Enviando...</ButtonContained>
           ) : (
-            <ButtonContained onClick={handleSubmit}>Submit</ButtonContained>
+            <ButtonContained onClick={handleSubmit}>Salvar</ButtonContained>
           )}
-          <ButtonContained onClick={handleReset}>Reset</ButtonContained>
+          <ButtonContained onClick={handleReset}>Resetar</ButtonContained>
           {isEditing && (
             <ButtonContained color="secondary" onClick={handleCancel}>
-              Cancel
+              Cancelar
             </ButtonContained>
           )}
         </div>

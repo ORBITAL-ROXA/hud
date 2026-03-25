@@ -50,7 +50,7 @@ export const TeamsForm = ({ open, setOpen }: TeamsFormProps) => {
     setTeamNameError("");
 
     if (!teamName) {
-      setTeamNameError("Team name is required");
+      setTeamNameError("Nome do time é obrigatório");
       isValid = false;
     }
     return isValid;
@@ -109,13 +109,13 @@ export const TeamsForm = ({ open, setOpen }: TeamsFormProps) => {
     <Dialog onClose={handleCancel} open={open}>
       <div className="flex flex-1 border-b border-border">
         <h3 className="px-6 py-4 font-semibold">
-          {isEditing ? `Updating: ${teamName}` : "Create Team"}
+          {isEditing ? `Editando: ${teamName}` : "Criar Time"}
         </h3>
       </div>
       <Container>
         <div className="my-2 flex w-full flex-col gap-3">
           <TextInput
-            label={"Team Name"}
+            label={"Nome do Time"}
             value={teamName}
             required
             onChange={(e) => setTeamName(e.target.value)}
@@ -123,17 +123,17 @@ export const TeamsForm = ({ open, setOpen }: TeamsFormProps) => {
             errorMessage={teamNameError} // Show error message below field
           />
           <TextInput
-            label="Short Name"
+            label="Sigla"
             value={shortName}
             onChange={(e) => setShortName(e.target.value)}
           />
           <form className="mb-4">
-            <label className="mb-2 block font-medium text-text">Country</label>
+            <label className="mb-2 block font-medium text-text">País</label>
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
             >
-              <option value="">Country</option>
+              <option value="">País</option>
               {Object.entries(countries).map(([key, value]) => (
                 <option key={key} value={key}>
                   {value as string}
@@ -162,7 +162,7 @@ export const TeamsForm = ({ open, setOpen }: TeamsFormProps) => {
               onClick={() => document.getElementById("logo")?.click()}
               className="rounded bg-primary px-4 py-2 text-white transition-colors hover:bg-primary-dark"
             >
-              Upload Logo
+              Enviar Logo
             </button>
             {logoFile && (
               <span className="text-sm text-text-secondary">{logoFile.name}</span>
@@ -176,14 +176,14 @@ export const TeamsForm = ({ open, setOpen }: TeamsFormProps) => {
       <div className="flex w-full justify-end gap-2 border-t border-border p-2">
         <div className="mt-1 flex justify-end gap-1">
           {isSubmitting ? (
-            <ButtonContained disabled>Submitting...</ButtonContained>
+            <ButtonContained disabled>Enviando...</ButtonContained>
           ) : (
-            <ButtonContained onClick={handleSubmit}>Submit</ButtonContained>
+            <ButtonContained onClick={handleSubmit}>Salvar</ButtonContained>
           )}
-          <ButtonContained onClick={handleReset}>Reset</ButtonContained>
+          <ButtonContained onClick={handleReset}>Resetar</ButtonContained>
           {isEditing && (
             <ButtonContained color="secondary" onClick={handleCancel}>
-              Cancel
+              Cancelar
             </ButtonContained>
           )}
         </div>

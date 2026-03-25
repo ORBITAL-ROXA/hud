@@ -4,7 +4,7 @@ import {
   ipcMainOn,
   openHudsDirectory,
 } from "../helpers/index.js";
-import { createHudWindow } from "../hudWindow.js";
+import { createHudWindow, closeAllWindows, toggleOverlay } from "../hudWindow.js";
 import * as PlayersModel from "../api/v2/players/players.data.js";
 // Handle expects a response
 export function ipcMainEvents(mainWindow: BrowserWindow) {
@@ -36,6 +36,14 @@ export function ipcMainEvents(mainWindow: BrowserWindow) {
   ipcMainOn("startOverlay", () => {
     const hudWindow = createHudWindow();
     hudWindow.show();
+  });
+
+  ipcMainOn("closeOverlay", () => {
+    closeAllWindows();
+  });
+
+  ipcMainOn("toggleOverlay", () => {
+    toggleOverlay();
   });
 
   ipcMainOn("openExternalLink", (url) => {

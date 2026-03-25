@@ -15,16 +15,16 @@ export const CoachesTable = ({ onEdit }: CoachTableProps) => {
       <thead className="sticky top-16 border-b border-border bg-background-secondary shadow">
         <tr>
           <th className="p-4 text-sm" align="left">
-            Name
+            Nome
           </th>
           <th className="p-4 text-sm" align="center">
-            Team
+            Time
           </th>
           <th className="p-4 text-sm" align="center">
             SteamID
           </th>
           <th className="p-4 text-sm" align="right">
-            Actions
+            Ações
           </th>
         </tr>
       </thead>
@@ -55,7 +55,7 @@ const CoachRow = ({ coach, onEdit }: CoachRowProps) => {
   return (
     <tr id={"coach_" + coach.steamid}>
       <td className="px-4 py-2 text-xl font-semibold md:text-2xl" align="left">
-        {coach.name || "Unnamed Coach"}
+        {coach.name || "Coach sem nome"}
       </td>
       <td
         className="px-4 py-2 font-semibold uppercase text-gray-400"

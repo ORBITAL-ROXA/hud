@@ -1,8 +1,10 @@
 import { Sidebar } from "./Sidebar";
 import { AppFrame, MainPanel } from "./MainPanel";
 import { useThemes } from "../hooks";
+
 export const Layout = () => {
   const { theme } = useThemes();
+
   return (
     <div
       className={`${theme} flex h-screen w-screen flex-col bg-background-secondary text-text`}

@@ -19,22 +19,22 @@ export const PlayersTable = ({ setOpenState }: PlayersTableProps) => {
               Avatar
             </th>
             <th className="p-4 text-sm" align="center">
-              Username
+              Nick
             </th>
             <th className="p-4 text-sm" align="center">
-              Name
+              Nome
             </th>
             <th className="p-4 text-sm" align="center">
-              Country
+              País
             </th>
             <th className="p-4 text-sm" align="center">
               SteamID
             </th>
             <th className="p-4 text-sm" align="center">
-              Team
+              Time
             </th>
             <th className="p-4 text-sm" align="right">
-              Actions
+              Ações
             </th>
           </tr>
         </thead>

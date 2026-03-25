@@ -67,10 +67,10 @@ export const CoachForm = ({ open, setOpen, prefill }: CoachFormProps) => {
     setSteamIdFormatError("");
 
     if (!steamid) {
-      setSteamIdError("SteamID64 is required");
+      setSteamIdError("SteamID64 é obrigatório");
       isValid = false;
     } else if (!/^\d{17}$/.test(steamid)) {
-      setSteamIdFormatError("SteamID64 must be 17 digits long");
+      setSteamIdFormatError("SteamID64 deve ter 17 dígitos");
       isValid = false;
     }
 
@@ -120,16 +120,15 @@ export const CoachForm = ({ open, setOpen, prefill }: CoachFormProps) => {
 
   return (
     <Dialog onClose={handleCancel} open={open}>
-      <h1>{isEditing && "Editing"}</h1>
       <div className="flex flex-1 border-b border-border">
         <h3 className="px-6 py-4 font-semibold">
-          {isEditing ? `Updating: ${name}` : "Create Coach"}
+          {isEditing ? `Editando: ${name}` : "Criar Coach"}
         </h3>
       </div>
       <Container>
         <div className="grid w-full flex-1 grid-cols-2 gap-4 overflow-y-scroll p-6">
           <TextInput
-            label="Name"
+            label="Nome"
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
@@ -144,7 +143,7 @@ export const CoachForm = ({ open, setOpen, prefill }: CoachFormProps) => {
 
           <div>
             <label htmlFor="team" className="mb-2 block font-medium text-text">
-              Team
+              Time
             </label>
             <select
               value={team}
@@ -152,7 +151,7 @@ export const CoachForm = ({ open, setOpen, prefill }: CoachFormProps) => {
               name="Team"
             >
               <option value="" className="p-4 text-text">
-                Team
+                Time
               </option>
               {teams.map((team) => (
                 <option
@@ -170,14 +169,14 @@ export const CoachForm = ({ open, setOpen, prefill }: CoachFormProps) => {
       <div className="inline-flex w-full justify-end gap-2 border-t border-border p-2">
         <div className="mt-1 flex justify-end gap-1">
           {isSubmitting ? (
-            <ButtonContained disabled>Submitting...</ButtonContained>
+            <ButtonContained disabled>Enviando...</ButtonContained>
           ) : (
-            <ButtonContained onClick={handleSubmit}>Submit</ButtonContained>
+            <ButtonContained onClick={handleSubmit}>Salvar</ButtonContained>
           )}
-          <ButtonContained onClick={handleReset}>Reset</ButtonContained>
+          <ButtonContained onClick={handleReset}>Resetar</ButtonContained>
           {isEditing && (
             <ButtonContained color="secondary" onClick={handleCancel}>
-              Cancel
+              Cancelar
             </ButtonContained>
           )}
         </div>
