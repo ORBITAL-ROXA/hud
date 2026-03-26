@@ -14,6 +14,7 @@ import { coachRoutes } from "./coaches/coaches.routes.js";
 import { sponsorRoutes } from "./sponsor/sponsor.routes.js";
 import { panelRoutes } from "./panel/panel.routes.js";
 import { obsRoutes } from "./obs/obs.routes.js";
+import { syncRoutes } from "./sync/sync.routes.js";
 
 export const APIRouter = Router();
 
@@ -29,6 +30,7 @@ APIRouter.use("/hud", HudRoutes);
 APIRouter.use("/sponsor", sponsorRoutes);
 APIRouter.use("/panel", panelRoutes);
 APIRouter.use("/obs", obsRoutes);
+APIRouter.use("/sync", syncRoutes);
 APIRouter.use("/ad", static_(path.join(getControlPanelPath(), "..", "ad")));
 APIRouter.use("/brb", static_(path.join(getControlPanelPath(), "..", "brb")));
 APIRouter.use("/control", static_(getControlPanelPath()));

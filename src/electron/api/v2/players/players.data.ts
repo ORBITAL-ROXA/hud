@@ -117,7 +117,7 @@ export const insert = (player: Player) => {
         player.country,
         player.steamid,
         player.team || null, // Convert empty string to null for foreign key
-        player.extra,
+        JSON.stringify(player.extra),
       ],
       (error: Error) => {
         if (error) {
@@ -150,7 +150,7 @@ export const update = (player: Player) => {
         player.country,
         player.steamid,
         player.team || null, // Convert empty string to null for foreign key
-        player.extra,
+        JSON.stringify(player.extra),
         player._id,
       ],
       (error: Error) => {

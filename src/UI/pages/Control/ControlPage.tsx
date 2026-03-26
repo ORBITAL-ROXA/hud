@@ -2,6 +2,13 @@ import { useState, useEffect } from "react";
 import { Topbar } from "../MainPanel/Topbar";
 import { apiUrl } from "../../api/api";
 
+interface LastResult {
+  team1: string;
+  team2: string;
+  score1: number;
+  score2: number;
+}
+
 interface PanelState {
   trivia: { visible: boolean; title: string; content: string };
   boxes: { visible: boolean };
@@ -14,6 +21,14 @@ interface PanelState {
   playerPreview: { visible: boolean; playerId: string | null };
   matchPreview: { visible: boolean; matchId: string | null };
   tournament: { visible: boolean; data: any };
+  ad: { visible: boolean };
+  brb: {
+    nextMatch: string;
+    nextTime: string;
+    lastResults: LastResult[];
+    sponsors: string[];
+    message: string;
+  };
 }
 
 const defaultState: PanelState = {
@@ -28,6 +43,14 @@ const defaultState: PanelState = {
   playerPreview: { visible: false, playerId: null },
   matchPreview: { visible: false, matchId: null },
   tournament: { visible: false, data: null },
+  ad: { visible: false },
+  brb: {
+    nextMatch: "",
+    nextTime: "",
+    lastResults: [],
+    sponsors: [],
+    message: "VOLTAMOS JÁ",
+  },
 };
 
 export const ControlPage = () => {
@@ -111,6 +134,180 @@ export const ControlPage = () => {
               className="mt-2 w-full"
             />
           )}
+        </div>
+
+        {/* BRB Configuration */}
+        <div className="rounded border border-border bg-background-secondary p-4">
+          <h4 className="mb-3 font-heading text-sm font-semibold uppercase tracking-wider">
+            Configuração BRB
+          </h4>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs text-text-secondary">Próximo Jogo</label>
+              <input
+                type="text"
+                placeholder="Team A vs Team B"
+                value={panel.brb.nextMatch}
+                onChange={(e) => setPanel({ ...panel, brb: { ...panel.brb, nextMatch: e.target.value } })}
+                onBlur={() => update({ brb: panel.brb })}
+                className="w-full"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs text-text-secondary">Horário</label>
+              <input
+                type="text"
+                placeholder="20:00"
+                value={panel.brb.nextTime}
+                onChange={(e) => setPanel({ ...panel, brb: { ...panel.brb, nextTime: e.target.value } })}
+                onBlur={() => update({ brb: panel.brb })}
+                className="w-full"
+              />
+            </div>
+          </div>
+          <div className="mt-3">
+            <label className="mb-1 block text-xs text-text-secondary">Mensagem BRB</label>
+            <input
+              type="text"
+              placeholder="VOLTAMOS JÁ"
+              value={panel.brb.message}
+              onChange={(e) => setPanel({ ...panel, brb: { ...panel.brb, message: e.target.value } })}
+              onBlur={() => update({ brb: panel.brb })}
+              className="w-full"
+            />
+          </div>
+
+          {/* Last Results */}
+          <div className="mt-4">
+            <div className="mb-2 flex items-center justify-between">
+              <label className="text-xs text-text-secondary">Últimos Resultados</label>
+              <button
+                onClick={() => {
+                  const newResults = [...panel.brb.lastResults, { team1: "", team2: "", score1: 0, score2: 0 }];
+                  setPanel({ ...panel, brb: { ...panel.brb, lastResults: newResults } });
+                  update({ brb: { ...panel.brb, lastResults: newResults } });
+                }}
+                className="noDrag rounded bg-primary/20 px-2 py-1 text-xs text-primary hover:bg-primary/30"
+              >
+                + Adicionar
+              </button>
+            </div>
+            <div className="flex flex-col gap-2">
+              {panel.brb.lastResults.map((result, idx) => (
+                <div key={idx} className="flex items-center gap-2 rounded border border-border/50 bg-background-light p-2">
+                  <input
+                    type="text"
+                    placeholder="Time 1"
+                    value={result.team1}
+                    onChange={(e) => {
+                      const newResults = [...panel.brb.lastResults];
+                      newResults[idx] = { ...newResults[idx], team1: e.target.value };
+                      setPanel({ ...panel, brb: { ...panel.brb, lastResults: newResults } });
+                    }}
+                    onBlur={() => update({ brb: panel.brb })}
+                    className="w-24 text-sm"
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    value={result.score1}
+                    onChange={(e) => {
+                      const newResults = [...panel.brb.lastResults];
+                      newResults[idx] = { ...newResults[idx], score1: Number(e.target.value) || 0 };
+                      setPanel({ ...panel, brb: { ...panel.brb, lastResults: newResults } });
+                    }}
+                    onBlur={() => update({ brb: panel.brb })}
+                    className="w-12 text-center text-sm"
+                  />
+                  <span className="text-text-secondary">x</span>
+                  <input
+                    type="number"
+                    min={0}
+                    value={result.score2}
+                    onChange={(e) => {
+                      const newResults = [...panel.brb.lastResults];
+                      newResults[idx] = { ...newResults[idx], score2: Number(e.target.value) || 0 };
+                      setPanel({ ...panel, brb: { ...panel.brb, lastResults: newResults } });
+                    }}
+                    onBlur={() => update({ brb: panel.brb })}
+                    className="w-12 text-center text-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Time 2"
+                    value={result.team2}
+                    onChange={(e) => {
+                      const newResults = [...panel.brb.lastResults];
+                      newResults[idx] = { ...newResults[idx], team2: e.target.value };
+                      setPanel({ ...panel, brb: { ...panel.brb, lastResults: newResults } });
+                    }}
+                    onBlur={() => update({ brb: panel.brb })}
+                    className="w-24 text-sm"
+                  />
+                  <button
+                    onClick={() => {
+                      const newResults = panel.brb.lastResults.filter((_, i) => i !== idx);
+                      setPanel({ ...panel, brb: { ...panel.brb, lastResults: newResults } });
+                      update({ brb: { ...panel.brb, lastResults: newResults } });
+                    }}
+                    className="noDrag ml-auto text-red-400 hover:text-red-300"
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+              {panel.brb.lastResults.length === 0 && (
+                <p className="text-xs text-text-secondary/50">Nenhum resultado adicionado</p>
+              )}
+            </div>
+          </div>
+
+          {/* Sponsors */}
+          <div className="mt-4">
+            <div className="mb-2 flex items-center justify-between">
+              <label className="text-xs text-text-secondary">Patrocinadores</label>
+              <button
+                onClick={() => {
+                  const newSponsors = [...panel.brb.sponsors, ""];
+                  setPanel({ ...panel, brb: { ...panel.brb, sponsors: newSponsors } });
+                }}
+                className="noDrag rounded bg-primary/20 px-2 py-1 text-xs text-primary hover:bg-primary/30"
+              >
+                + Adicionar
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {panel.brb.sponsors.map((sponsor, idx) => (
+                <div key={idx} className="flex items-center gap-1 rounded border border-border/50 bg-background-light px-2 py-1">
+                  <input
+                    type="text"
+                    placeholder="Nome"
+                    value={sponsor}
+                    onChange={(e) => {
+                      const newSponsors = [...panel.brb.sponsors];
+                      newSponsors[idx] = e.target.value;
+                      setPanel({ ...panel, brb: { ...panel.brb, sponsors: newSponsors } });
+                    }}
+                    onBlur={() => update({ brb: panel.brb })}
+                    className="w-24 bg-transparent text-sm"
+                  />
+                  <button
+                    onClick={() => {
+                      const newSponsors = panel.brb.sponsors.filter((_, i) => i !== idx);
+                      setPanel({ ...panel, brb: { ...panel.brb, sponsors: newSponsors } });
+                      update({ brb: { ...panel.brb, sponsors: newSponsors } });
+                    }}
+                    className="noDrag text-red-400 hover:text-red-300"
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+              {panel.brb.sponsors.length === 0 && (
+                <p className="text-xs text-text-secondary/50">Nenhum patrocinador adicionado</p>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Countdown */}

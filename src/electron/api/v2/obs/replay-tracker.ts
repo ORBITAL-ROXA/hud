@@ -1,4 +1,5 @@
 import { io } from "../sockets/sockets.js";
+import { saveReplay, isOBSConnected } from "./obs.service.js";
 
 export interface KillEvent {
   timestamp: number;       // Date.now() when kill happened
@@ -31,10 +32,20 @@ let replayBufferStartTime = Date.now(); // when buffer started recording
 let ctAlive = 5;
 let tAlive = 5;
 
+// Track clutch state (when it started)
+let clutchState: {
+  active: boolean;
+  player: string;
+  playerSteamId: string;
+  playerTeam: string;
+  enemyCountAtStart: number;
+} | null = null;
+
 export function resetRound() {
   currentRoundKills.clear();
   ctAlive = 5;
   tAlive = 5;
+  clutchState = null;
 }
 
 export function getHighlights(): Highlight[] {
@@ -120,9 +131,21 @@ function checkInstantHighlight(steamId: string, playerName: string, team: string
   const kills = currentRoundKills.get(steamId) || [];
   const killCount = kills.length;
 
-  // Detect clutch situations
-  const isClutch = (team === "CT" && ctAlive === 1 && tAlive > 1) ||
-                   (team === "T" && tAlive === 1 && ctAlive > 1);
+  // Detect clutch situations - check if this player is in a 1vX situation
+  const isInClutch = (team === "CT" && ctAlive === 1 && tAlive > 1) ||
+                     (team === "T" && tAlive === 1 && ctAlive > 1);
+
+  // Start tracking clutch if not already tracking
+  if (isInClutch && (!clutchState || clutchState.playerSteamId !== steamId)) {
+    const enemyCount = team === "CT" ? tAlive : ctAlive;
+    clutchState = {
+      active: true,
+      player: playerName,
+      playerSteamId: steamId,
+      playerTeam: team,
+      enemyCountAtStart: enemyCount,
+    };
+  }
 
   let highlightType: Highlight["type"] | null = null;
 
@@ -130,16 +153,18 @@ function checkInstantHighlight(steamId: string, playerName: string, team: string
   else if (killCount >= 4) highlightType = "4k";
   else if (killCount >= 3) highlightType = "3k";
 
-  // Clutch detection
-  if (isClutch) {
+  // Clutch win detection - use saved enemy count from when clutch started
+  if (clutchState && clutchState.playerSteamId === steamId && clutchState.active) {
     const enemyAlive = team === "CT" ? tAlive : ctAlive;
     if (enemyAlive === 0) {
-      // Won the clutch
-      const enemyCount = team === "CT" ? 5 - tAlive : 5 - ctAlive;
-      if (enemyCount >= 4) highlightType = "1v5";
-      else if (enemyCount >= 3) highlightType = "1v4";
-      else if (enemyCount >= 2) highlightType = "1v3";
-      else highlightType = "1v2";
+      // Won the clutch! Use the count from when clutch started
+      const enemyCount = clutchState.enemyCountAtStart;
+      if (enemyCount >= 5) highlightType = "1v5";
+      else if (enemyCount >= 4) highlightType = "1v4";
+      else if (enemyCount >= 3) highlightType = "1v3";
+      else if (enemyCount >= 2) highlightType = "1v2";
+      // Mark clutch as resolved
+      clutchState.active = false;
     }
   }
 
@@ -170,6 +195,20 @@ function checkInstantHighlight(steamId: string, playerName: string, team: string
       kills: killCount,
       round: currentRound,
     });
+
+    // Auto-save replay for significant highlights (ace, 4k, 1v3+)
+    const significantHighlights = ["ace", "4k", "1v3", "1v4", "1v5"];
+    if (significantHighlights.includes(highlightType) && isOBSConnected()) {
+      // Wait a moment for the action to complete, then save
+      setTimeout(async () => {
+        try {
+          await saveReplay();
+          console.log(`[Replay] Auto-saved replay for ${highlightType} by ${playerName}`);
+        } catch (err) {
+          console.error("[Replay] Failed to auto-save:", err);
+        }
+      }, 2000);
+    }
   }
 }
 

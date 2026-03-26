@@ -113,7 +113,7 @@ export const update = (team: Team) => {
         team.country,
         team.shortName,
         team.logo,
-        team.extra,
+        JSON.stringify(team.extra),
         team._id,
       ],
       (error: Error) => {
